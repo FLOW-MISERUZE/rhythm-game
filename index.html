@@ -569,6 +569,28 @@ summary{cursor:pointer;color:#cfd4ff}
 #yvPrac .ypRad button{min-width:0!important;padding:0!important;margin:0!important;box-shadow:none!important;background:#f6f5f8!important;border:calc(var(--u)*2) solid #d6d4dc!important;color:#4a4856!important;height:calc(var(--u)*46)!important}
 #yvPrac .ypRad button.on{background:linear-gradient(180deg,#ff8a84,#f2525c)!important;border-color:#f2525c!important;color:#fff!important}
 #yvPrac .ypRow b{flex:1}
+.ypChartW{position:absolute;left:calc(var(--u)*40);top:calc(var(--u)*96);width:calc(var(--u)*470);height:calc(var(--u)*690);border-radius:calc(var(--u)*12);overflow:hidden;box-shadow:0 calc(var(--u)*4) calc(var(--u)*16) rgba(0,0,0,.35);z-index:2;background:#17151f}
+.ypChartW canvas,.ypMiniW canvas{position:static!important;inset:auto!important;width:100%!important;height:100%!important;display:block;background:transparent!important;touch-action:none}
+.ypZoom{position:absolute;right:calc(var(--u)*10);top:calc(var(--u)*10);display:flex;flex-direction:column;gap:calc(var(--u)*6)}
+.ypZoom button{width:calc(var(--u)*44)!important;height:calc(var(--u)*40)!important;padding:0!important;border-radius:calc(var(--u)*10)!important;border:0!important;background:rgba(255,255,255,.14)!important;color:#fff!important;font-size:calc(var(--u)*22)!important;font-weight:900;box-shadow:none!important}
+.ypHint2{position:absolute;left:0;right:0;bottom:calc(var(--u)*8);text-align:center;font-size:calc(var(--u)*13);color:rgba(255,255,255,.7);font-weight:700;pointer-events:none}
+.ypMiniW{position:absolute;left:calc(var(--u)*520);top:calc(var(--u)*96);width:calc(var(--u)*56);height:calc(var(--u)*690);border-radius:calc(var(--u)*10);overflow:hidden;box-shadow:0 calc(var(--u)*4) calc(var(--u)*16) rgba(0,0,0,.35);z-index:2}
+.ypPanel{position:absolute;left:calc(var(--u)*596);right:calc(var(--u)*24);top:calc(var(--u)*96);height:calc(var(--u)*594);background:rgba(255,255,255,.93);border-radius:calc(var(--u)*14);box-shadow:0 calc(var(--u)*4) calc(var(--u)*16) rgba(0,0,0,.2);z-index:2;padding:calc(var(--u)*18) calc(var(--u)*22);box-sizing:border-box;display:flex;flex-direction:column;gap:calc(var(--u)*12);color:#3a3844}
+.ypHd2{display:flex;align-items:center;gap:calc(var(--u)*14);min-height:calc(var(--u)*54)}
+.ypHd2>b{font-size:calc(var(--u)*22);font-weight:900;color:#fff;background:linear-gradient(180deg,#ff8a84,#f2525c);padding:calc(var(--u)*4) calc(var(--u)*14);border-radius:calc(var(--u)*8);letter-spacing:.1em;flex:0 0 auto}
+.ypHd2 .nm{display:flex;flex-direction:column;min-width:0}.ypHd2 .nm span{font-size:calc(var(--u)*22);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ypHd2 .nm small{font-size:calc(var(--u)*14);color:#7a7884;font-weight:700}
+.ypRow2{display:flex;align-items:center;gap:calc(var(--u)*10);min-height:calc(var(--u)*58);background:#fff;border-radius:calc(var(--u)*12);padding:calc(var(--u)*6) calc(var(--u)*14);box-shadow:0 calc(var(--u)*2) calc(var(--u)*8) rgba(0,0,0,.1)}
+.ypRow2.tall{align-items:flex-start;padding-top:calc(var(--u)*12)}
+.ypRow2 .lb{font-size:calc(var(--u)*16);font-weight:900;width:calc(var(--u)*86);flex:0 0 auto;color:#4a4856}
+.ypRow2 b{flex:1;font-size:calc(var(--u)*28);font-weight:900;text-align:center;font-family:"Montserrat",system-ui}
+#yvPrac .ypB{flex:0 0 auto!important;width:calc(var(--u)*56)!important;height:calc(var(--u)*44)!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:calc(var(--u)*10)!important;background:#3a3844!important;color:#fff!important;font-size:calc(var(--u)*26)!important;box-shadow:none!important}
+#yvPrac .ypRad{display:flex;gap:calc(var(--u)*8);flex:1;min-width:0}
+#yvPrac .ypRad.grid{display:grid;grid-template-columns:repeat(4,1fr)}
+#yvPrac .ypRad button{flex:1;min-width:0!important;padding:0 calc(var(--u)*4)!important;margin:0!important;box-shadow:none!important;background:#f6f5f8!important;border:calc(var(--u)*2) solid #d6d4dc!important;color:#4a4856!important;height:calc(var(--u)*42)!important;border-radius:calc(var(--u)*10)!important;font-size:calc(var(--u)*16)!important;font-weight:900;white-space:nowrap}
+#yvPrac .ypRad button.on{background:linear-gradient(180deg,#ff8a84,#f2525c)!important;border-color:#f2525c!important;color:#fff!important}
+#yvPrac .ypRad.dis{opacity:.4}
+#yvPrac .ypPlay{height:calc(var(--u)*50)!important;border-radius:calc(var(--u)*12)!important;border:0!important;background:#3a3844!important;color:#fff!important;font-size:calc(var(--u)*20)!important;font-weight:900;padding:0!important;box-shadow:none!important;margin-top:auto}
+#yvPrac #ypMsg{right:auto;left:calc(var(--u)*596);top:calc(var(--u)*704);font-size:calc(var(--u)*18)}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="bar"><button id="menuBtn" type="button">⚙ 設定</button><button id="stop" disabled>⏸ 一時停止</button></div>
@@ -669,14 +691,17 @@ summary{cursor:pointer;color:#cfd4ff}
 </div>
 
 <div class="yscr hide" id="yvPrac">
- <div class="ypBand"><div class="ypHd"><b>稽古</b><span class="nm" id="ypName"></span><small id="ypSub"></small></div>
-  <div class="ypGraph"><canvas id="ypCv"></canvas></div><div class="ypHint">グラフをタップ・なぞると、練習する区間を選べます</div>
-  <div class="ypRows">
-   <div class="ypRow"><span class="lb">開始小節</span><button class="ypB yp" data-k="s" data-d="-1" type="button">‹</button><b id="ypS">1</b><button class="ypB yp" data-k="s" data-d="1" type="button">›</button></div>
-   <div class="ypRow"><span class="lb">終了小節</span><button class="ypB yp" data-k="e" data-d="-1" type="button">‹</button><b id="ypE">8</b><button class="ypB yp" data-k="e" data-d="1" type="button">›</button></div>
-   <div class="ypRow wide"><span class="lb">速さ</span><div class="ypRad" id="ypRate"></div></div>
-   <div class="ypRow"><span class="lb">くり返し</span><div class="ypRad" id="ypLoop"><button type="button" data-v="1">ON</button><button type="button" data-v="0">OFF</button></div></div>
-  </div></div>
+ <div class="ypChartW"><canvas id="ypChart"></canvas><div class="ypZoom"><button type="button" id="ypZi">＋</button><button type="button" id="ypZo">－</button></div><div class="ypHint2">上下にドラッグして、始める小節を選ぶ</div></div>
+ <div class="ypMiniW"><canvas id="ypMini"></canvas></div>
+ <div class="ypPanel">
+  <div class="ypHd2"><b>稽古</b><div class="nm"><span id="ypName"></span><small id="ypSub"></small></div></div>
+  <div class="ypRow2"><span class="lb">開始小節</span><button class="ypB" data-k="s" data-d="-1" type="button">‹</button><b id="ypS">1</b><button class="ypB" data-k="s" data-d="1" type="button">›</button></div>
+  <div class="ypRow2"><span class="lb">終了小節</span><button class="ypB" data-k="e" data-d="-1" type="button">‹</button><b id="ypE">8</b><button class="ypB" data-k="e" data-d="1" type="button">›</button></div>
+  <div class="ypRow2 tall"><span class="lb">曲の速さ</span><div class="ypRad grid" id="ypRate"></div></div>
+  <div class="ypRow2"><span class="lb">ノーツ</span><div class="ypRad" id="ypNs"><button type="button" data-v="0">いつもの速さ</button><button type="button" data-v="1">曲に合わせて遅く</button></div></div>
+  <div class="ypRow2"><span class="lb">くり返し</span><div class="ypRad" id="ypLoop"><button type="button" data-v="1">ON</button><button type="button" data-v="0">OFF</button></div></div>
+  <button class="ypPlay" id="ypPlay" type="button">▶ 試聴</button>
+ </div>
  <div id="ypMsg"></div>
  <button class="ystart yp" id="ypStart" type="button">稽古開始</button>
 </div>
@@ -796,7 +821,7 @@ summary{cursor:pointer;color:#cfd4ff}
 <div style="display:flex;align-items:end"><button id="d_reset" type="button">初期値に戻す</button></div>
 </div></details>
 <div id="dbg"></div>
-<div style="text-align:center;margin:18px 0 6px"><button type="button" onclick="location.reload()" style="padding:9px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:14px">🔄 更新</button><div style="opacity:.6;font-size:12px;margin-top:8px">アプデ回数: 79</div></div>
+<div style="text-align:center;margin:18px 0 6px"><button type="button" onclick="location.reload()" style="padding:9px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:14px">🔄 更新</button><div style="opacity:.6;font-size:12px;margin-top:8px">アプデ回数: 80</div></div>
 </div>
 </div>
 <script>
@@ -1183,7 +1208,7 @@ function buildBg(){const c=document.createElement("canvas"),dpr=Math.min(2,windo
 const YSD=[7400,7050,20000/3,6300,17800/3,16700/3,15550/3,14450/3,4450,12250/3,3700,10000/3,8900/3,2600,6650/3,1850,4450/3,3350/3,2200/3,1100/3,0];
 function ysDist(p){p=Math.max(0,Math.min(100,+p||0));const i=Math.min(19,Math.floor(p/5)),f=p/5-i;return YSD[i]+(YSD[i+1]-YSD[i])*f}
 function rhe(x){const r=Math.round(x);return Math.abs(x-Math.trunc(x))===.5&&r%2?r-1:r}
-function ysTime(){return Math.max(1,rhe(ysDist(S.yspawn)/S.yspeed))}
+function ysTime(){const v=Math.max(1,rhe(ysDist(S.yspawn)/S.yspeed));return(run&&PR&&PR.ns&&PR.r<1)?v/PR.r:v}
 function glowT(t,x,y,c){ctx.save();ctx.lineJoin="round";ctx.strokeStyle=c;for(const [w,a] of[[7,.1],[3.5,.18]]){ctx.globalAlpha*=1;ctx.lineWidth=w*SC;const ga=ctx.globalAlpha;ctx.globalAlpha=ga*a;ctx.strokeText(t,x,y);ctx.globalAlpha=ga}ctx.restore()}
 function drawYS(now){
   const K=4,lw=LWe,W=K*lw,ZS=JY*ysDist(S.yspawn)/7400,sp=ZS*1000/ysTime(),cx=W/2,KF=6,MN=3.8,TOP=0,SPN=JY-TOP;
@@ -1713,7 +1738,7 @@ function ysGo0(v){const prev=ysView;ysView=v;$("yvList").classList.toggle("hide"
   $("ysHead").textContent=(ysPracMode&&(v=="diff"||v=="song")?"稽古・":"")+{lobby:"劇場ロビー",home:"公演",diff:"難易度選択",song:"楽曲選択",conf:"最終確認",prac:"稽古"}[v];$("ysSet").classList.add("hide");
   for(const id of["ysQ","ysFil","ysLv"])$(id).classList.toggle("hide",v=="conf"||v=="home"||v=="lobby"||v=="prac");
   $("ybg1").style.opacity=v=="conf"?0:1;$("ybg2").style.opacity=v=="conf"?1:0;
-  if(v=="diff"||v=="home"||v=="lobby")pvStop(.4);if(v!="home"&&v!="lobby")ysRedraw();if(v=="prac")setTimeout(prEnter,30);if(prev!=v){if(v=="prac")fxEl($("yvPrac"),"yinR");else if(v=="conf")fxEl($("yvConf"),"yinR");else{fxEl($("ysList"),"yin");fxEl(document.querySelector(".ycab"),"yinR")}}
+  if(v=="diff"||v=="home"||v=="lobby")pvStop(.4);if(v!="home"&&v!="lobby")ysRedraw();if(v=="prac")setTimeout(prEnter,30);else try{prStopPv()}catch(e){}if(prev!=v){if(v=="prac")fxEl($("yvPrac"),"yinR");else if(v=="conf")fxEl($("yvConf"),"yinR");else{fxEl($("ysList"),"yin");fxEl(document.querySelector(".ycab"),"yinR")}}
   if(v=="song")pvPlay(ysPick)}
 function openSel(v){$("ysSel").classList.remove("hide");hideOv();ysU();ysCab();requestAnimationFrame(ysCab);setTimeout(ysCab,300);jkFix();if(ysPick){const i=YSDV.findIndex(d=>d[0]==ysPick.diff);if(i>=0)ysTab=i}ysView="";ysGo(v||"diff");yse("open")}
 function ysClose(){pvStop(.3);ysHomeOff();try{window.YSBG&&window.YSBG.hide($("ysBg3d"))}catch(e){}$("ysSel").classList.add("hide")}
@@ -1753,44 +1778,102 @@ function drawConf(){const sg=ysPick;$("ycName").textContent=sg?sg.name:"";$("ycS
   const C=$("ycCards");C.innerHTML="";for(let i=0;i<5;i++){const ch=YCH[i],f=document.createElement("div");f.className="ycfC"+(i==0?" lead":"");f.style.backgroundImage=`url('${ch.img}')`;f.innerHTML=`<i class="ic1"></i><i class="ic2"></i><i class="c1"></i><i class="c2"></i><div class="st">Lv.　 ${ch.lv}<br>♪　 ${ch.a}<br>✹　 ${ch.b}<br>🎧　 ${ch.c}</div>`;f.onclick=()=>ysPress(f);C.appendChild(f)}
   const T=$("ycTabs");T.innerHTML="";for(let i=1;i<=6;i++){const b=document.createElement("button");b.type="button";b.textContent=i;b.className=i==ysGrp?"on":"";b.onclick=()=>{ysGrp=i;yse("tab");drawConf()};T.appendChild(b)}}
 // ---- 稽古：区間リピート・スロー再生 ----
-let ysPracMode=false,PR=null,prCfg={s:1,e:8,r:.75,loop:1},prInfo=null,prId="";
+var PR=null;let ysPracMode=false,prCfg={s:1,e:8,r:.75,loop:1,ns:0},prInfo=null,prId="",prV=0,prZ=.1,prPv=null,prCache=null;
 const PR_RATES=[.5,.6,.7,.75,.8,.9,1];
 function prT(p,b){const BP=p.bpms||[[0,p.bpm]];let t=LEAD+p.off,pb=0,cb=BP[0][1];for(let i=1;i<BP.length&&BP[i][0]<b;i++){t+=(BP[i][0]-pb)*60000/cb;pb=BP[i][0];cb=BP[i][1]}return t+(b-pb)*60000/cb}
 function prMake(){const p=preset,keep=ysSplits,N0=buildPreset(p);ysSplits=keep;let last=0;for(const n of N0)last=Math.max(last,n.t+(n.d||0));
-  let M=1;while(prT(p,M*4)<last-1&&M<999)M++;const cnt=new Array(M).fill(0);let m=0;for(const n of N0){while(m+1<M&&prT(p,(m+1)*4)<=n.t+1)m++;cnt[m]++}return{M,cnt}}
-async function prEnter(){const sg=ysPick;if(!sg)return;$("ypName").textContent=sg.name;$("ypSub").textContent=sg.diff+"　"+sg.sub;
+  let M=1;while(prT(p,M*4)<last-1&&M<999)M++;const mT=[];for(let i=0;i<=M;i++)mT.push(prT(p,i*4));
+  const cnt=new Array(M).fill(0);let m=0;for(const n of N0){while(m+1<M&&mT[m+1]<=n.t+1)m++;cnt[m]++}return{M,cnt,mT,notes:N0}}
+function prMeasAt(t){const a=prInfo.mT;let m=1;while(m<prInfo.M&&a[m]<=t+.5)m++;return m}
+async function prEnter(){const sg=ysPick;if(!sg)return;try{pvStop(.3)}catch(e){}$("ypName").textContent=sg.name;$("ypSub").textContent=sg.diff+"　"+sg.sub;
   if(prId!==sg.id||!prInfo){prInfo=null;prDraw();$("ypMsg").textContent="読み込み中…";const ok=await loadPreset(sg);if(ysPick!==sg)return;if(!ok){$("ypMsg").textContent=$("listMsg").textContent;return}
     prInfo=prMake();prId=sg.id;prCfg.s=1;prCfg.e=Math.min(prInfo.M,8);$("ypMsg").textContent=""}
-  prDraw()}
-function prDraw(){const c=$("ypCv");if(!c)return;const w=c.clientWidth,h=c.clientHeight;
-  const r=$("ypRate");if(!r.children.length)for(const v of PR_RATES){const b=document.createElement("button");b.type="button";b.dataset.v=v;b.textContent="×"+v;b.onclick=()=>{prCfg.r=v;yse("tab");prDraw()};r.appendChild(b)}
-  for(const b of r.children)b.classList.toggle("on",+b.dataset.v==prCfg.r);for(const b of $("ypLoop").children)b.classList.toggle("on",+b.dataset.v==prCfg.loop);
-  $("ypS").textContent=prCfg.s;$("ypE").textContent=prCfg.e;
-  if(!w||!h)return;const dp=Math.min(2,devicePixelRatio||1);if(c.width!=Math.round(w*dp)||c.height!=Math.round(h*dp)){c.width=Math.round(w*dp);c.height=Math.round(h*dp)}
-  const g=c.getContext("2d");g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,w,h);
-  if(!prInfo){g.fillStyle="#9a98a6";g.font="bold 16px system-ui";g.textAlign="center";g.fillText("読み込み中…",w/2,h/2);return}
-  const M=prInfo.M,mx=Math.max(1,...prInfo.cnt),bw=w/M,base=h-22;
-  g.fillStyle="rgba(242,82,92,.12)";g.fillRect((prCfg.s-1)*bw,0,(prCfg.e-prCfg.s+1)*bw,base);
-  for(let i=0;i<M;i++){const on=i+1>=prCfg.s&&i+1<=prCfg.e,v=prInfo.cnt[i],bh=(base-10)*v/mx;g.fillStyle=on?"#f2525c":"#b9b7c2";g.fillRect(i*bw+bw*.12,base-bh,Math.max(1,bw*.76),bh)}
-  g.strokeStyle="#f2525c";g.lineWidth=2;g.strokeRect((prCfg.s-1)*bw+1,1,(prCfg.e-prCfg.s+1)*bw-2,base-2);
-  g.fillStyle="#6a6874";g.font="bold 12px Montserrat,system-ui";g.textAlign="center";const st=M>120?16:M>60?8:4;for(let i=1;i<=M;i+=(i==1?st-1:st))g.fillText(i,(i-.5)*bw,h-6)}
-function prSet(k,v){if(!prInfo)return;const M=prInfo.M;v=Math.max(1,Math.min(M,v));if(k=="s"){prCfg.s=v;if(prCfg.e<v)prCfg.e=v}else{prCfg.e=v;if(prCfg.s>v)prCfg.s=v}prDraw()}
+  prV=prInfo.mT[prCfg.s-1];const h=$("ypChart").clientHeight||600;prZ=h*.3/Math.max(300,prInfo.mT[1]-prInfo.mT[0]);prDraw()}
+// 右の設定と、左の譜面・全体図を描く
+function prDraw(){const r=$("ypRate");if(!r.children.length)for(const v of PR_RATES){const b=document.createElement("button");b.type="button";b.dataset.v=v;b.textContent="×"+v;b.onclick=()=>{prCfg.r=v;yse("tab");prDraw()};r.appendChild(b)}
+  for(const b of r.children)b.classList.toggle("on",+b.dataset.v==prCfg.r);for(const b of $("ypLoop").children)b.classList.toggle("on",+b.dataset.v==prCfg.loop);for(const b of $("ypNs").children)b.classList.toggle("on",+b.dataset.v==prCfg.ns);
+  $("ypNs").classList.toggle("dis",prCfg.r==1);$("ypS").textContent=prCfg.s;$("ypE").textContent=prCfg.e;$("ypPlay").textContent=prPv?"■ 停止":"▶ 試聴";prChart();prMini()}
+function prCv(c){const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return null;const dp=Math.min(2,devicePixelRatio||1);if(c.width!=Math.round(w*dp)||c.height!=Math.round(h*dp)){c.width=Math.round(w*dp);c.height=Math.round(h*dp)}const g=c.getContext("2d");g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,w,h);return{g,w,h}}
+function prChart(){const C=prCv($("ypChart"));if(!C)return;const{g,w,h}=C;g.fillStyle="#17151f";g.fillRect(0,0,w,h);
+  if(!prInfo){g.fillStyle="#8a8896";g.font="bold 16px system-ui";g.textAlign="center";g.fillText("読み込み中…",w/2,h/2);return}
+  const LY=h*.84,x0=46,LW=w-x0-14,lw=LW/4,yOf=t=>LY-(t-prV)*prZ,tTop=prV+LY/prZ,tBot=prV-(h-LY)/prZ,a=prInfo.mT,M=prInfo.M;
+  // 選んだ区間
+  const ys=yOf(a[prCfg.s-1]),ye=yOf(a[prCfg.e]);g.fillStyle="rgba(242,82,92,.13)";g.fillRect(0,ye,w,ys-ye);
+  g.fillStyle="#1f1d29";g.fillRect(x0,0,LW,h);g.fillStyle="rgba(242,82,92,.16)";g.fillRect(x0,ye,LW,ys-ye);
+  g.strokeStyle="rgba(255,255,255,.08)";g.lineWidth=1;for(let i=1;i<4;i++){g.beginPath();g.moveTo(x0+i*lw,0);g.lineTo(x0+i*lw,h);g.stroke()}
+  // 小節線と拍の線
+  for(let m=0;m<M;m++){const t0=a[m],t1=a[m+1];if(t1<tBot||t0>tTop)continue;for(let k=1;k<4;k++){const y=yOf(t0+(t1-t0)*k/4);g.strokeStyle="rgba(255,255,255,.07)";g.beginPath();g.moveTo(x0,y);g.lineTo(x0+LW,y);g.stroke()}
+    const y=yOf(t0);g.strokeStyle="rgba(255,255,255,.32)";g.lineWidth=1.5;g.beginPath();g.moveTo(x0,y);g.lineTo(x0+LW,y);g.stroke();g.lineWidth=1;
+    g.fillStyle=m+1>=prCfg.s&&m+1<=prCfg.e?"#ff8a90":"#a9a7b6";g.font="bold 13px Montserrat,system-ui";g.textAlign="right";g.fillText(m+1,x0-8,y-3)}
+  // ノーツ
+  const X=u=>x0+u*lw;
+  for(const n of prInfo.notes){const te=n.t+(n.d||0);if(te<tBot-50||n.t>tTop+50)continue;
+    if(n.k==1){g.fillStyle="rgba(90,220,255,.38)";g.fillRect(X(n.u0)+3,yOf(te),X(n.u1)-X(n.u0)-6,yOf(n.t)-yOf(te))}
+    else if(n.k==3){g.fillStyle="rgba(186,90,230,.38)";const P=n.path;for(let i=0;i<P.length;i++){const q=P[i],tn=i+1<P.length?P[i+1].t:te;g.fillRect(X(q.u0)+3,yOf(tn),X(q.u1)-X(q.u0)-6,yOf(q.t)-yOf(tn))}}}
+  for(const n of prInfo.notes){if(n.t<tBot-20||n.t>tTop+20)continue;const y=yOf(n.t),xa=X(n.u0)+2,xw=X(n.u1)-X(n.u0)-4;
+    if(n.k==0){g.fillStyle=n.g?"#ffd24a":"#ff5f9e";g.fillRect(xa,y-4,xw,8)}
+    else if(n.k==1){if(!n.tapHead){g.fillStyle="#5adcff";g.fillRect(xa,y-3,xw,6)}}
+    else if(n.k==2){g.fillStyle="#b86bff";g.fillRect(xa,y-4,xw,8);g.fillStyle="#fff";g.beginPath();g.moveTo(xa+xw/2,y-11);g.lineTo(xa+xw/2-7,y-4);g.lineTo(xa+xw/2+7,y-4);g.fill()}
+    else if(n.k==4){g.fillStyle="#d9a8ff";const cx=xa+xw/2,dir=n.ad||0;g.beginPath();if(dir){g.moveTo(cx+dir*9,y);g.lineTo(cx-dir*3,y-6);g.lineTo(cx-dir*3,y+6)}else{g.moveTo(cx,y-8);g.lineTo(cx-6,y);g.lineTo(cx+6,y)}g.fill()}}
+  // 区間の始まりと終わり
+  g.fillStyle="#f2525c";g.fillRect(0,ys-1.5,w,3);g.fillStyle="rgba(242,82,92,.75)";g.fillRect(0,ye-1,w,2);
+  g.font="bold 11px Montserrat,system-ui";g.textAlign="left";g.fillStyle="#fff";g.fillText("START",x0+6,ys-6);g.fillText("END",x0+6,ye+14);
+  // 今の位置
+  g.strokeStyle="rgba(255,255,255,.9)";g.setLineDash([6,5]);g.beginPath();g.moveTo(0,LY);g.lineTo(w,LY);g.stroke();g.setLineDash([])}
+function prMini(){const C=prCv($("ypMini"));if(!C)return;const{g,w,h}=C;g.fillStyle="#22202c";g.fillRect(0,0,w,h);if(!prInfo)return;
+  const a=prInfo.mT,M=prInfo.M,T0=a[0],T1=a[M],yOf=t=>h-(t-T0)/(T1-T0)*h,mx=Math.max(1,...prInfo.cnt);
+  for(let m=0;m<M;m++){const y0=yOf(a[m+1]),y1=yOf(a[m]),on=m+1>=prCfg.s&&m+1<=prCfg.e,bw=(w-8)*prInfo.cnt[m]/mx;g.fillStyle=on?"#f2525c":"#8d8a9c";g.fillRect(4,y0+.5,Math.max(1,bw),Math.max(1,y1-y0-1))}
+  const ch=$("ypChart").clientHeight||600,LY=ch*.84,v0=prV-(ch-LY)/prZ,v1=prV+LY/prZ;g.strokeStyle="#fff";g.lineWidth=2;g.strokeRect(1,Math.max(1,yOf(v1)),w-2,Math.min(h-2,yOf(v0))-Math.max(1,yOf(v1)))}
+// 開始・終了の小節を変える（スクロールで開始が変わるときは、区間の長さを保つ）
+function prSet(k,v){if(!prInfo)return;const M=prInfo.M;v=Math.max(1,Math.min(M,v));if(k=="s"){prCfg.s=v;if(prCfg.e<v)prCfg.e=v;prV=prInfo.mT[v-1]}else{prCfg.e=v;if(prCfg.s>v){prCfg.s=v;prV=prInfo.mT[v-1]}}prDraw()}
+function prFollow(){const s=prMeasAt(prV);if(s!=prCfg.s){const len=prCfg.e-prCfg.s;prCfg.s=s;prCfg.e=Math.min(prInfo.M,s+len)}}
+function prSnap(){if(!prInfo)return;const a=prInfo.mT,m=prMeasAt(prV),tgt=(prV-a[m-1]>(a[m]-a[m-1])/2&&m<prInfo.M)?a[m]:a[m-1],from=prV,t0=performance.now();
+  const f=()=>{const k=Math.min(1,(performance.now()-t0)/160);prV=from+(tgt-from)*(1-Math.pow(1-k,3));prFollow();prDraw();if(k<1&&!prPv)requestAnimationFrame(f)};f()}
 for(const b of document.querySelectorAll("#yvPrac .ypB")){let rt=0;const go=()=>prSet(b.dataset.k,prCfg[b.dataset.k]+ +b.dataset.d);
-  b.onpointerdown=e=>{e.preventDefault();ysPress(b);go();clearInterval(rt);let n=0;rt=setInterval(()=>{if(++n>3)go()},110)};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>clearInterval(rt)}
+  b.onpointerdown=e=>{e.preventDefault();prStopPv();ysPress(b);go();clearInterval(rt);let n=0;rt=setInterval(()=>{if(++n>3)go()},110)};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>clearInterval(rt)}
 for(const b of $("ypLoop").children)b.onclick=()=>{prCfg.loop=+b.dataset.v;yse("tab");prDraw()};
-{const gr=$("ypCv").parentNode;let a0=0,drag=false;const mAt=e=>{const r=gr.getBoundingClientRect();return Math.max(1,Math.min(prInfo.M,Math.floor((e.clientX-r.left)/r.width*prInfo.M)+1))};
- gr.onpointerdown=e=>{if(!prInfo)return;drag=true;try{gr.setPointerCapture(e.pointerId)}catch(_){}a0=mAt(e);prCfg.s=prCfg.e=a0;prDraw()};
- gr.onpointermove=e=>{if(!drag||!prInfo)return;const m=mAt(e);prCfg.s=Math.min(a0,m);prCfg.e=Math.max(a0,m);prDraw()};
- gr.onpointerup=gr.onpointercancel=()=>{if(drag){drag=false;if(prCfg.e==prCfg.s)prCfg.e=Math.min(prInfo.M,prCfg.s+3);prDraw();yse("tab")}}}
-$("ypStart").onclick=()=>{if(!prInfo||!preset||prId!==(ysPick&&ysPick.id)){ysNope($("ypStart"));return}ysPress($("ypStart"),"start");PR={s:prCfg.s,e:prCfg.e,r:prCfg.r,loop:prCfg.loop,n:1};
+for(const b of $("ypNs").children)b.onclick=()=>{if(prCfg.r==1){ysNope($("ypNs"));return}prCfg.ns=+b.dataset.v;yse("tab");prDraw()};
+$("ypZi").onclick=()=>{prZ=Math.min(1.2,prZ*1.3);yse("tab");prDraw()};$("ypZo").onclick=()=>{prZ=Math.max(.012,prZ/1.3);yse("tab");prDraw()};
+{const el=$("ypChart");let y0=0,v0=0,drag=false;
+ el.onpointerdown=e=>{if(!prInfo)return;prStopPv();drag=true;y0=e.clientY;v0=prV;try{el.setPointerCapture(e.pointerId)}catch(_){}};
+ el.onpointermove=e=>{if(!drag)return;const a=prInfo.mT;prV=Math.max(a[0],Math.min(a[prInfo.M]-1,v0+(e.clientY-y0)/prZ));prFollow();prDraw()};
+ el.onpointerup=el.onpointercancel=()=>{if(!drag)return;drag=false;prSnap()};
+ el.addEventListener("wheel",e=>{if(!prInfo)return;e.preventDefault();const a=prInfo.mT;prV=Math.max(a[0],Math.min(a[prInfo.M]-1,prV-e.deltaY/prZ));prFollow();prDraw();clearTimeout(el._t);el._t=setTimeout(prSnap,150)},{passive:false})}
+{const el=$("ypMini");let drag=false;const at=e=>{const r=el.getBoundingClientRect(),a=prInfo.mT;prV=Math.max(a[0],Math.min(a[prInfo.M]-1,a[0]+(1-(e.clientY-r.top)/r.height)*(a[prInfo.M]-a[0])));prFollow();prDraw()};
+ el.onpointerdown=e=>{if(!prInfo)return;prStopPv();drag=true;try{el.setPointerCapture(e.pointerId)}catch(_){}at(e)};el.onpointermove=e=>{if(drag)at(e)};el.onpointerup=el.onpointercancel=()=>{if(drag){drag=false;prSnap()}}}
+// 試聴：今の位置から曲を流して、譜面を流す
+function prStopPv(){if(!prPv)return;try{prPv.src.stop()}catch(e){}prPv=null;prDraw()}
+$("ypPlay").onclick=()=>{if(!prInfo||!ysBuf){ysNope($("ypPlay"));return}if(prPv){prStopPv();prSnap();return}yse("tab");
+  try{const c=dctx;c.resume&&c.resume();const src=c.createBufferSource();src.buffer=ysBuf;src.connect(c.destination);const off=Math.max(0,(prV-LEAD)/1000);src.start(0,off);
+    prPv={src,c0:c.currentTime,v0:prV};const f=()=>{if(!prPv||prPv.src!==src)return;prV=prPv.v0+(c.currentTime-prPv.c0)*1000;if(prV>=prInfo.mT[prInfo.M]){prStopPv();return}prFollow();prDraw();requestAnimationFrame(f)};f()}catch(e){prPv=null}prDraw()};
+// 音程を変えずに遅くする（波形を少しずつ重ね直して、時間だけ伸ばす）
+async function prStretch(buf,s0,s1,r,onp){const sr=buf.sampleRate,ch=buf.numberOfChannels,i0=Math.max(0,Math.floor(s0*sr)),i1=Math.min(buf.length,Math.ceil(s1*sr)),n=i1-i0;
+  const L=2048,Hs=1024,Ha=Hs*r,D=Math.round(sr*.01),win=new Float32Array(L);for(let i=0;i<L;i++)win[i]=.5-.5*Math.cos(2*Math.PI*i/L);
+  const src=[];for(let c=0;c<ch;c++)src.push(buf.getChannelData(c).subarray(i0,i1));const mono=new Float32Array(n);for(let c=0;c<ch;c++){const d=src[c];for(let i=0;i<n;i++)mono[i]+=d[i]}
+  const outLen=Math.floor(n/r)+L,out=[];for(let c=0;c<ch;c++)out.push(new Float32Array(outLen));const ws=new Float32Array(outLen);let prev=0,k=0;
+  for(;;k++){const nom=Math.round(k*Ha),o=k*Hs;if(nom+L>=n||o+L>=outLen)break;let best=nom;
+    if(k>0){const tg=prev+Hs;if(tg+L/2<n){let bv=-1e30;const lo=Math.max(0,nom-D),hi=Math.min(n-L-1,nom+D);
+      for(let p=lo;p<=hi;p+=6){let v=0;for(let i=0;i<L/2;i+=4)v+=mono[tg+i]*mono[p+i];if(v>bv){bv=v;best=p}}
+      const b0=best;for(let p=Math.max(lo,b0-5);p<=Math.min(hi,b0+5);p++){let v=0;for(let i=0;i<L/2;i+=4)v+=mono[tg+i]*mono[p+i];if(v>bv){bv=v;best=p}}}}
+    for(let c=0;c<ch;c++){const d=src[c],O=out[c];for(let i=0;i<L;i++)O[o+i]+=d[best+i]*win[i]}for(let i=0;i<L;i++)ws[o+i]+=win[i];prev=best;
+    if(k%120==0){if(onp)onp(nom/n);await new Promise(z=>setTimeout(z,0))}}
+  const len=Math.min(outLen,k*Hs+L);for(let c=0;c<ch;c++){const O=out[c];for(let i=0;i<len;i++)O[i]/=Math.max(ws[i],.08)}
+  let ab;try{ab=new AudioBuffer({length:len,numberOfChannels:ch,sampleRate:sr})}catch(e){ab=dctx.createBuffer(ch,len,sr)}for(let c=0;c<ch;c++)ab.getChannelData(c).set(out[c].subarray(0,len));return ab}
+let prBusy=false;
+$("ypStart").onclick=async()=>{if(prBusy)return;if(!prInfo||!preset||prId!==(ysPick&&ysPick.id)){ysNope($("ypStart"));return}prStopPv();ysPress($("ypStart"),"start");
+  PR={s:prCfg.s,e:prCfg.e,r:prCfg.r,loop:prCfg.loop,ns:prCfg.r<1?prCfg.ns:0,n:1,sb:null};
+  if(PR.r<1){const p=preset,tE=prT(p,PR.e*4),B=prT(p,(PR.s-2)*4),key=[prId,PR.s,PR.e,PR.r].join("|");
+    if(!prCache||prCache.key!==key){prBusy=true;$("ypMsg").textContent="準備中… 0%";const _pt=performance.now();try{const st=Math.max(0,B-LEAD);const sb=await prStretch(ysBuf,st/1000,(tE-LEAD+2500)/1000,PR.r,f=>{$("ypMsg").textContent="準備中… "+Math.round(f*100)+"%"});prCache={key,sb,st};window._prMs=performance.now()-_pt}catch(e){prCache=null}prBusy=false;$("ypMsg").textContent=""}
+    if(prCache&&prCache.key==key){PR.sb=prCache.sb;PR.sbMs=prCache.st}}
   $("ysVeil").classList.add("on");setTimeout(()=>{pvStop(.2);$("ysSel").classList.add("hide");if(+$("mode").value!=2){$("mode").value=2;apply()}$("go").onclick();setTimeout(()=>$("ysVeil").classList.remove("on"),400)},250)};
 // 演奏の準備：選んだ区間のノーツだけを残し、遅い速さに合わせて時間を伸ばす。1小節前から曲を流す
 function prSetup(){const p=preset,r=PR.r,tS=prT(p,(PR.s-1)*4),tE=prT(p,PR.e*4),B=prT(p,(PR.s-2)*4),mp=t=>LEAD+(t-B)/r;
   N=N.filter(n=>n.t>=tS-3&&n.t<tE-3);for(const n of N){n.t=mp(n.t);if(n.d)n.d/=r;if(n.ticks)n.ticks=n.ticks.map(mp);if(n.path)for(const q of n.path)q.t=mp(q.t)}
   ysSplits=ysSplits.filter(q=>q.t1>tS&&q.t0<tE).map(q=>Object.assign({},q,{t0:mp(q.t0),t1:mp(q.t1)}));
-  try{songSrc.playbackRate.value=r}catch(e){}const pos=B-LEAD;if(pos>=0)songSrc.start(t0+LEAD/1000,pos/1000);else songSrc.start(t0+(LEAD-pos/r)/1000,0);
+  if(PR.sb){songSrc=actx.createBufferSource();songSrc.buffer=PR.sb;songSrc.connect(OUT);songSrc.start(t0+mp(LEAD+PR.sbMs)/1000,0)}
+  else{try{songSrc.playbackRate.value=r}catch(e){}const pos=B-LEAD;if(pos>=0)songSrc.start(t0+LEAD/1000,pos/1000);else songSrc.start(t0+(LEAD-pos/r)/1000,0)}
   let end=mp(tE);for(const n of N)end=Math.max(end,n.t+(n.d||0));PR.end=end+600;
-  const bd=$("prBadge");bd.textContent=`稽古　${PR.s}〜${PR.e}小節　×${PR.r}`+(PR.loop?`　${PR.n}回目`:"");bd.classList.remove("hide")}
+  const bd=$("prBadge");if(bd.parentNode!==document.body)document.body.appendChild(bd);bd.textContent=`稽古　${PR.s}〜${PR.e}小節　×${PR.r}`+(PR.r<1?(PR.ns?"（ノーツも遅く）":""):"")+(PR.loop?`　${PR.n}回目`:"");bd.classList.remove("hide")}
 function prAgain(){PR.n++;run=false;try{songSrc&&songSrc.stop()}catch(e){}restoreLanes();startRun(false)}
 addEventListener("resize",()=>{try{if(ysView=="prac")prDraw()}catch(e){}});
 async function playPick(){if(!ysPick||ysBusy)return;ysBusy=true;$("ycMsg").textContent="読み込み中…";
