@@ -757,7 +757,7 @@ summary{cursor:pointer;color:#cfd4ff}
 <div style="display:flex;align-items:end"><button id="d_reset" type="button">初期値に戻す</button></div>
 </div></details>
 <div id="dbg"></div>
-<div style="text-align:center;margin:18px 0 6px"><button type="button" onclick="location.reload()" style="padding:9px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:14px">🔄 更新</button><div style="opacity:.6;font-size:12px;margin-top:8px">アプデ回数: 71</div></div>
+<div style="text-align:center;margin:18px 0 6px"><button type="button" onclick="location.reload()" style="padding:9px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:14px">🔄 更新</button><div style="opacity:.6;font-size:12px;margin-top:8px">アプデ回数: 72</div></div>
 </div>
 </div>
 <script>
@@ -1962,10 +1962,10 @@ function bgSize(){const w=BG.cv.clientWidth,h=BG.cv.clientHeight;if(!w||!h)retur
   if(BG.cv.width!==W||BG.cv.height!==H){BG.R.setSize(w,h,false);BG.full=true}if(BG.snap.width!==W||BG.snap.height!==H){BG.snap.width=W;BG.snap.height=H;BG.snapOK=false}
   BG.cam.aspect=w/h;return true}
 // カメラの位置：ロビーではキャラクターを真ん中に、ホームでは左に置く
-// カメラは腰くらいの低い位置から、少し見上げる（奥の2階、空の窓、吊り照明、天井のはしが見える）
+// カメラは水平に向けて、キャラクターから離して引きで写す（花壇もいっしょに小さく写る）
 function camFor(mode,o){const hy=BG.vrm?(BG.vrm.scene.userData.headY||1.35):1.35,a=BG.cam.aspect||1.45,F=36,tn=Math.tan(F*Math.PI/360);
-  if(mode=="lobby"){const h=.62,cy=hy+.36-h,d=h/tn;o.f=F;o.p.set(CP.x,.9,CP.z+d);o.t.set(CP.x,cy,CP.z)}
-  else if(mode=="home"){const h=.5,cy=hy-.1,d=h/tn,ox=.42*a*h;o.f=F;o.p.set(CP.x+ox,cy-.22,CP.z+d);o.t.set(CP.x+ox,cy,CP.z)}
+  if(mode=="lobby"){const h=.85,cy=hy+.42-h,d=h/tn;o.f=F;o.p.set(CP.x,cy,CP.z+d);o.t.set(CP.x,cy,CP.z)}
+  else if(mode=="home"){const h=.5,cy=hy-.1,d=h/tn,ox=.42*a*h;o.f=F;o.p.set(CP.x+ox,cy,CP.z+d);o.t.set(CP.x+ox,cy,CP.z)}
   else{o.f=38;o.p.set(2.2,2.1,3.6);o.t.set(6.8,2.9,-12)}return o}
 const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
 function camApply(now){const T=camFor(BG.mode,BG.tmp),c=BG.cur;
