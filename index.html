@@ -571,6 +571,15 @@ summary{cursor:pointer;color:#cfd4ff}
 #yvPrac #ypMsg{position:absolute;left:calc(var(--u)*908);top:calc(var(--u)*640);right:calc(var(--u)*10);z-index:4;font-size:calc(var(--u)*16);color:#ff8a90;font-weight:800;background:rgba(20,18,28,.7);border-radius:calc(var(--u)*8);padding:calc(var(--u)*4) calc(var(--u)*10)}
 #yvPrac #ypMsg:empty{display:none}
 #ysPause .ypB.w{width:calc(var(--u)*240)!important;font-size:calc(var(--u)*17)!important;white-space:nowrap}
+.pqZs{display:flex;gap:calc(var(--u)*10)}
+#yvPrac .pqSet{width:calc(var(--u)*180)!important;height:calc(var(--u)*76)!important;padding:0 calc(var(--u)*10) 0 calc(var(--u)*34)!important;margin:0!important;border-radius:calc(var(--u)*14)!important;border:0!important;color:#1d1b26!important;font-size:calc(var(--u)*14)!important;font-weight:800;line-height:1.35;text-align:left;box-shadow:0 calc(var(--u)*2) calc(var(--u)*8) rgba(0,0,0,.3)!important;position:relative}
+#yvPrac .pqSet b{font-size:calc(var(--u)*19);font-weight:900}
+#yvPrac .pqSet i{position:absolute;left:calc(var(--u)*12);top:50%;width:calc(var(--u)*12);height:calc(var(--u)*12);margin-top:calc(var(--u)*-6);border-radius:50%;background:#1d1b26}
+#yvPrac .pqSet.s{background:linear-gradient(180deg,#a8ffc6,#5fe28f)!important}
+#yvPrac .pqSet.e{background:linear-gradient(180deg,#ffe38a,#ffc21a)!important}
+#yvPrac.follow .pqSet{opacity:.35;pointer-events:none}
+#yvPrac .pqVal{cursor:pointer}
+.pqLeft{gap:calc(var(--u)*8)}.pqRow{padding:calc(var(--u)*6) calc(var(--u)*12)}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="bar"><button id="menuBtn" type="button">⚙ 設定</button><button id="stop" disabled>⏸ 一時停止</button></div>
@@ -674,14 +683,15 @@ summary{cursor:pointer;color:#cfd4ff}
  <div class="pqLeft">
   <div class="pqHd"><b>稽古</b><div class="nm"><span id="ypName"></span><small id="ypSub"></small></div></div>
   <div class="pqRow"><span class="lb">開始位置</span><div class="pqVal" id="ypS">--</div><div class="pqSt"><button class="pqB" data-k="s" data-d="-1" type="button">‹</button><button class="pqB" data-k="s" data-d="1" type="button">›</button></div></div>
-  <div class="pqRow"><span class="lb">終わり</span><div class="pqVal" id="ypE">--</div><div class="pqSt"><button class="pqB" data-k="e" data-d="-1" type="button">‹</button><button class="pqB" data-k="e" data-d="1" type="button">›</button></div></div>
+  <div class="pqRow"><span class="lb">終了位置</span><div class="pqVal" id="ypE">--</div><div class="pqSt"><button class="pqB" data-k="e" data-d="-1" type="button">‹</button><button class="pqB" data-k="e" data-d="1" type="button">›</button></div></div>
+  <div class="pqRow col"><span class="lb">開始・終了の決め方</span><div class="pqRad" id="ypMode"><button type="button" data-v="0">ボタンで決める</button><button type="button" data-v="1">スクロール位置</button></div></div>
   <div class="pqRow col"><span class="lb">曲の速さ</span><div class="pqRad grid" id="ypRate"></div></div>
   <div class="pqRow col"><span class="lb">ノーツの速さ</span><div class="pqRad" id="ypNs"><button type="button" data-v="0">いつもどおり</button><button type="button" data-v="1">曲に合わせて遅く</button></div></div>
   <div class="pqRow col"><span class="lb">くり返し</span><div class="pqRad" id="ypLoop"><button type="button" data-v="1">ON</button><button type="button" data-v="0">OFF</button></div></div>
  </div>
- <div class="pqChartW"><canvas id="ypChart"></canvas><div class="pqHint">上下にドラッグして、始める位置を選ぶ</div></div>
+ <div class="pqChartW"><canvas id="ypChart"></canvas><div class="pqHint">上下にドラッグで移動・2本指で拡大縮小</div></div>
  <div class="pqMiniW"><canvas id="ypMini"></canvas></div>
- <div class="pqRight"><button class="pqZ" id="ypZi" type="button">＋</button><button class="pqZ" id="ypZo" type="button">－</button><button class="pqPlay" id="ypPlay" type="button">▶ 試聴</button></div>
+ <div class="pqRight"><div class="pqZs"><button class="pqZ" id="ypZi" type="button">＋</button><button class="pqZ" id="ypZo" type="button">－</button></div><button class="pqPlay" id="ypPlay" type="button">▶ 試聴</button><button class="pqSet s" id="ypSetS" type="button"><i></i>いまの位置を<br><b>開始位置</b>にする</button><button class="pqSet e" id="ypSetE" type="button"><i></i>いまの位置を<br><b>終了位置</b>にする</button></div>
  <div id="ypMsg"></div>
  <button class="ystart yp" id="ypStart" type="button">稽古開始</button>
 </div>
@@ -801,7 +811,7 @@ summary{cursor:pointer;color:#cfd4ff}
 <div style="display:flex;align-items:end"><button id="d_reset" type="button">初期値に戻す</button></div>
 </div></details>
 <div id="dbg"></div>
-<div style="text-align:center;margin:18px 0 6px"><button type="button" onclick="location.reload()" style="padding:9px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:14px">🔄 更新</button><div style="opacity:.6;font-size:12px;margin-top:8px">アプデ回数: 81</div></div>
+<div style="text-align:center;margin:18px 0 6px"><button type="button" onclick="location.reload()" style="padding:9px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:14px">🔄 更新</button><div style="opacity:.6;font-size:12px;margin-top:8px">アプデ回数: 82</div></div>
 </div>
 </div>
 <script>
@@ -1762,7 +1772,7 @@ function drawConf(){const sg=ysPick;$("ycName").textContent=sg?sg.name:"";$("ycS
   const C=$("ycCards");C.innerHTML="";for(let i=0;i<5;i++){const ch=YCH[i],f=document.createElement("div");f.className="ycfC"+(i==0?" lead":"");f.style.backgroundImage=`url('${ch.img}')`;f.innerHTML=`<i class="ic1"></i><i class="ic2"></i><i class="c1"></i><i class="c2"></i><div class="st">Lv.　 ${ch.lv}<br>♪　 ${ch.a}<br>✹　 ${ch.b}<br>🎧　 ${ch.c}</div>`;f.onclick=()=>ysPress(f);C.appendChild(f)}
   const T=$("ycTabs");T.innerHTML="";for(let i=1;i<=6;i++){const b=document.createElement("button");b.type="button";b.textContent=i;b.className=i==ysGrp?"on":"";b.onclick=()=>{ysGrp=i;yse("tab");drawConf()};T.appendChild(b)}}
 // ---- 稽古：区間リピート・スロー再生 ----
-var PR=null;let ysPracMode=false,prCfg={ts:0,e:8,r:.75,loop:1,ns:0},prInfo=null,prId="",prV=0,prZ=.1,prPv=null,prCache=null;
+var PR=null;let ysPracMode=false,prCfg={ts:0,te:0,r:.75,loop:1,ns:0,mode:0},prInfo=null,prId="",prV=0,prZ=.1,prPv=null,prCache=null;
 const PR_RATES=[.5,.6,.7,.75,.8,.9,1];
 function prT(p,b){const BP=p.bpms||[[0,p.bpm]];let t=LEAD+p.off,pb=0,cb=BP[0][1];for(let i=1;i<BP.length&&BP[i][0]<b;i++){t+=(BP[i][0]-pb)*60000/cb;pb=BP[i][0];cb=BP[i][1]}return t+(b-pb)*60000/cb}
 function prMake(){const p=preset,keep=ysSplits,N0=buildPreset(p);ysSplits=keep;let last=0;for(const n of N0)last=Math.max(last,n.t+(n.d||0));
@@ -1773,12 +1783,12 @@ function prMeasAt(t){const a=prInfo.mT;let m=1;while(m<prInfo.M&&a[m]<=t+.5)m++;
 function prPos(t){const a=prInfo.mT,m=prMeasAt(t),bt=(t-a[m-1])/((a[m]-a[m-1])/4);return{m,bt}}
 async function prEnter(){const sg=ysPick;if(!sg)return;try{pvStop(.3)}catch(e){}$("ypName").textContent=sg.name;$("ypSub").textContent=sg.diff+"　"+sg.sub;
   if(prId!==sg.id||!prInfo){prInfo=null;prDraw();$("ypMsg").textContent="読み込み中…";const ok=await loadPreset(sg);if(ysPick!==sg)return;if(!ok){$("ypMsg").textContent=$("listMsg").textContent;return}
-    prInfo=prMake();prId=sg.id;prCfg.ts=prInfo.mT[0];prCfg.e=Math.min(prInfo.M,8);$("ypMsg").textContent=""}
+    prInfo=prMake();prId=sg.id;prCfg.ts=prInfo.mT[0];prCfg.te=prInfo.mT[Math.min(prInfo.M,8)];$("ypMsg").textContent=""}
   prV=prCfg.ts;const h=$("ypChart").clientHeight||700;prZ=h*.26/Math.max(300,prInfo.mT[1]-prInfo.mT[0]);prDraw()}
 function prDraw(){const r=$("ypRate");if(!r.children.length)for(const v of PR_RATES){const b=document.createElement("button");b.type="button";b.dataset.v=v;b.textContent="×"+v;b.onclick=()=>{prCfg.r=v;yse("tab");prDraw()};r.appendChild(b)}
   for(const b of r.children)b.classList.toggle("on",+b.dataset.v==prCfg.r);for(const b of $("ypLoop").children)b.classList.toggle("on",+b.dataset.v==prCfg.loop);for(const b of $("ypNs").children)b.classList.toggle("on",+b.dataset.v==prCfg.ns);
   $("ypNs").classList.toggle("dis",prCfg.r==1);$("ypPlay").innerHTML=prPv?"■ 停止":"▶ 試聴";
-  if(prInfo){const q=prPos(prCfg.ts);$("ypS").innerHTML=`${q.m}<small>小節目</small> ${(q.bt+1).toFixed(2)}<small>拍</small>`;$("ypE").innerHTML=`${prCfg.e}<small>小節目まで</small>`}else{$("ypS").textContent="--";$("ypE").textContent="--"}
+  if(prInfo){const q=prPos(prCfg.ts);$("ypS").innerHTML=`${q.m}<small>小節目</small> ${(q.bt+1).toFixed(2)}<small>拍</small>`;const q2=prPos(prCfg.te);$("ypE").innerHTML=`${q2.m}<small>小節目</small> ${(q2.bt+1).toFixed(2)}<small>拍</small>`}else{$("ypS").textContent="--";$("ypE").textContent="--"}for(const b of $("ypMode").children)b.classList.toggle("on",+b.dataset.v==prCfg.mode);$("yvPrac").classList.toggle("follow",prCfg.mode==1);
   prChart();prMini()}
 function prCv(c){const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return null;const dp=Math.min(2,devicePixelRatio||1);if(c.width!=Math.round(w*dp)||c.height!=Math.round(h*dp)){c.width=Math.round(w*dp);c.height=Math.round(h*dp)}const g=c.getContext("2d");g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,w,h);return{g,w,h}}
 // ノーツ（ゲーム中と同じ色と形：角の丸い板、黄色い縁、下に厚み）
@@ -1796,7 +1806,7 @@ function prChart(){const C=prCv($("ypChart"));if(!C)return;const{g,w,h}=C;const 
   g.fillStyle="rgba(42,10,72,.55)";g.fillRect(x0,0,LW,h);g.strokeStyle="rgba(200,60,200,.55)";g.lineWidth=2;g.beginPath();g.moveTo(x0,0);g.lineTo(x0,h);g.moveTo(x0+LW,0);g.lineTo(x0+LW,h);g.stroke();
   g.lineWidth=1;for(let k=1;k<6;k++){g.strokeStyle="rgba(255,255,255,.06)";g.beginPath();g.moveTo(x0+k*LW/6,0);g.lineTo(x0+k*LW/6,h);g.stroke()}
   // 選んだ区間
-  const ys=yOf(prCfg.ts),ye=yOf(a[prCfg.e]);g.fillStyle="rgba(255,120,150,.10)";g.fillRect(x0,ye,LW,ys-ye);
+  const ys=yOf(prCfg.ts),ye=yOf(prCfg.te);g.fillStyle="rgba(255,120,150,.10)";g.fillRect(x0,ye,LW,ys-ye);
   // 小節線と拍の線
   for(let m=0;m<M;m++){const t0=a[m],t1=a[m+1];if(t1<tBot||t0>tTop)continue;for(let k=1;k<4;k++){const y=yOf(t0+(t1-t0)*k/4);g.strokeStyle="rgba(255,255,255,.08)";g.beginPath();g.moveTo(x0,y);g.lineTo(x0+LW,y);g.stroke()}
     const y=yOf(t0);g.strokeStyle="rgba(255,255,255,.4)";g.lineWidth=1.5;g.beginPath();g.moveTo(x0-6,y);g.lineTo(x0+LW,y);g.stroke();g.lineWidth=1;
@@ -1810,29 +1820,41 @@ function prChart(){const C=prCv($("ypChart"));if(!C)return;const{g,w,h}=C;const 
     if(n.k==0)pqNote(g,xa,y,xw,n.g?4:0);else if(n.k==2)pqNote(g,xa,y,xw,2);else if(n.k==4)pqNote(g,xa,y,xw,3,n.ad);
     else if(n.k==1&&!n.tapHead){g.fillStyle="#bff0ff";pqRR(g,xa,y-4,xw,8,3);g.fill()}}
   // 区間の終わり
-  g.fillStyle="rgba(255,138,144,.9)";g.fillRect(x0,ye-1,LW,2);g.font="bold 11px Montserrat,system-ui";g.textAlign="left";g.fillStyle="#ffb0b4";g.fillText("END",x0+LW+4,ye+4);
+  g.fillStyle="#ffcf4a";g.fillRect(x0,ye-1.5,LW,3);g.fillStyle="#7af0a0";g.fillRect(x0,ys-1.5,LW,3);g.font="bold 11px Montserrat,system-ui";g.textAlign="center";const tag=(y,t,c)=>{g.fillStyle=c;pqRR(g,x0+LW-58,y-17,52,15,7);g.fill();g.fillStyle="#1d1b26";g.fillText(t,x0+LW-32,y-6)};tag(ye,"END","#ffcf4a");tag(ys,"START","#7af0a0");
   // 始める位置（判定ラインと同じ見た目）
   const gl=g.createLinearGradient(0,LY-10,0,LY+10);gl.addColorStop(0,"rgba(255,255,255,0)");gl.addColorStop(.5,"rgba(255,255,255,.35)");gl.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gl;g.fillRect(x0,LY-10,LW,20);
   g.fillStyle="#fff";g.fillRect(x0-6,LY-1.5,LW+12,3);g.fillStyle="#ff5f7a";g.beginPath();g.moveTo(x0-4,LY);g.lineTo(x0-16,LY-8);g.lineTo(x0-16,LY+8);g.fill();g.beginPath();g.moveTo(x0+LW+4,LY);g.lineTo(x0+LW+16,LY-8);g.lineTo(x0+LW+16,LY+8);g.fill();
-  g.fillStyle="#fff";g.font="bold 11px Montserrat,system-ui";g.textAlign="center";g.fillText("START",x0+LW/2,LY+18)}
+  g.fillStyle="#fff";g.font="bold 11px Montserrat,system-ui";g.textAlign="center";g.fillText("いまの位置",x0+LW/2,LY+18)}
 function prMini(){const C=prCv($("ypMini"));if(!C)return;const{g,w,h}=C;g.fillStyle="#1d1a28";g.fillRect(0,0,w,h);if(!prInfo)return;
   const a=prInfo.mT,M=prInfo.M,T0=a[0],T1=a[M],yOf=t=>h-(t-T0)/(T1-T0)*h,mx=Math.max(1,...prInfo.cnt),sm=prMeasAt(prCfg.ts);
-  for(let m=0;m<M;m++){const y0=yOf(a[m+1]),y1=yOf(a[m]),on=m+1>=sm&&m+1<=prCfg.e,bw=(w-8)*prInfo.cnt[m]/mx;g.fillStyle=on?"#ff6f86":"#8d8a9c";g.fillRect(4,y0+.5,Math.max(1,bw),Math.max(1,y1-y0-1))}
+  for(let m=0;m<M;m++){const y0=yOf(a[m+1]),y1=yOf(a[m]),on=a[m+1]>prCfg.ts&&a[m]<prCfg.te,bw=(w-8)*prInfo.cnt[m]/mx;g.fillStyle=on?"#ff6f86":"#8d8a9c";g.fillRect(4,y0+.5,Math.max(1,bw),Math.max(1,y1-y0-1))}
   const ch=$("ypChart").clientHeight||700,LY=ch*.82,v0=prV-(ch-LY)/prZ,v1=prV+LY/prZ;g.strokeStyle="#fff";g.lineWidth=2;g.strokeRect(1,Math.max(1,yOf(v1)),w-2,Math.min(h-2,yOf(v0))-Math.max(1,yOf(v1)))}
 // 始める位置は自由。終わりは小節の終わり
 function prClampV(v){const a=prInfo.mT;return Math.max(a[0],Math.min(a[prInfo.M]-1,v))}
-function prFollow(){prCfg.ts=prV;const m=prMeasAt(prV);if(prCfg.e<m)prCfg.e=Math.min(prInfo.M,m+3)}
-function prStep(k,d){if(!prInfo)return;if(k=="s"){const a=prInfo.mT,m=prMeasAt(prCfg.ts),bl=(a[m]-a[m-1])/4;prV=prClampV(prCfg.ts+d*bl);prFollow()}else{prCfg.e=Math.max(prMeasAt(prCfg.ts),Math.min(prInfo.M,prCfg.e+d))}prDraw()}
+function prFollow(){if(prCfg.mode!=1)return;const a=prInfo.mT,len=prCfg.te-prCfg.ts;prCfg.ts=prV;prCfg.te=Math.min(a[prInfo.M],prV+len)}
+function prStep(k,d){if(!prInfo)return;const a=prInfo.mT,M=prInfo.M;
+  if(k=="s"){const m=prMeasAt(prCfg.ts),bl=(a[m]-a[m-1])/4,v=prClampV(prCfg.ts+d*bl);if(prCfg.mode==1){prV=v;prFollow()}else{prCfg.ts=v;if(prCfg.te<=v+50)prCfg.te=Math.min(a[M],v+bl*4);prV=v}}
+  else{const m=prMeasAt(prCfg.te-1),bl=(a[m]-a[m-1])/4;prCfg.te=Math.max(prCfg.ts+bl,Math.min(a[M],prCfg.te+d*bl));prV=prCfg.te}prDraw()}
+// 今の位置を、開始・終了に決める
+function prSetS(){if(!prInfo)return;const a=prInfo.mT,M=prInfo.M;prCfg.ts=prV;if(prCfg.te<=prV+50){const m=prMeasAt(prV);prCfg.te=Math.min(a[M],prV+(a[m]-a[m-1])*2)}yse("ok");prDraw()}
+function prSetE(){if(!prInfo)return;if(prV<=prCfg.ts+50){ysNope($("ypSetE"));$("ypMsg").textContent="終了位置は、開始位置より後ろにしてください";setTimeout(()=>{if($("ypMsg").textContent.startsWith("終了"))$("ypMsg").textContent=""},2000);return}prCfg.te=prV;yse("ok");prDraw()}
 for(const b of document.querySelectorAll("#yvPrac .pqB")){let rt=0;const go=()=>prStep(b.dataset.k,+b.dataset.d);
   b.onpointerdown=e=>{e.preventDefault();prStopPv();ysPress(b);go();clearInterval(rt);let n=0;rt=setInterval(()=>{if(++n>3)go()},110)};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>clearInterval(rt)}
 for(const b of $("ypLoop").children)b.onclick=()=>{prCfg.loop=+b.dataset.v;yse("tab");prDraw()};
 for(const b of $("ypNs").children)b.onclick=()=>{if(prCfg.r==1){ysNope($("ypNs"));return}prCfg.ns=+b.dataset.v;yse("tab");prDraw()};
+$("ypSetS").onclick=()=>{ysPress($("ypSetS"));prSetS()};$("ypSetE").onclick=()=>{prSetE()};
+for(const b of $("ypMode").children)b.onclick=()=>{prCfg.mode=+b.dataset.v;yse("tab");if(prCfg.mode==1)prV=prCfg.ts;prDraw()};
+$("ypS").onclick=()=>{if(!prInfo)return;prStopPv();prV=prCfg.ts;yse("tab");prDraw()};$("ypE").onclick=()=>{if(!prInfo)return;prStopPv();prV=prCfg.te;yse("tab");prDraw()};
 $("ypZi").onclick=()=>{prZ=Math.min(1.5,prZ*1.3);yse("tab");prDraw()};$("ypZo").onclick=()=>{prZ=Math.max(.012,prZ/1.3);yse("tab");prDraw()};
-{const el=$("ypChart");let y0=0,v0=0,drag=false;
- el.onpointerdown=e=>{if(!prInfo)return;prStopPv();drag=true;y0=e.clientY;v0=prV;try{el.setPointerCapture(e.pointerId)}catch(_){}};
- el.onpointermove=e=>{if(!drag)return;prV=prClampV(v0+(e.clientY-y0)/prZ);prFollow();prDraw()};
- el.onpointerup=el.onpointercancel=()=>{drag=false};
- el.addEventListener("wheel",e=>{if(!prInfo)return;e.preventDefault();prV=prClampV(prV-e.deltaY/prZ);prFollow();prDraw()},{passive:false})}
+{const el=$("ypChart"),pt=new Map();let y0=0,v0=0,pz=null;
+ const lineY=()=>{const r=el.getBoundingClientRect();return r.top+r.height*.82};
+ el.onpointerdown=e=>{if(!prInfo)return;prStopPv();pt.set(e.pointerId,{x:e.clientX,y:e.clientY});try{el.setPointerCapture(e.pointerId)}catch(_){}
+   if(pt.size==1){y0=e.clientY;v0=prV;pz=null}else if(pt.size==2){const[p1,p2]=[...pt.values()],cy=(p1.y+p2.y)/2;pz={d:Math.max(20,Math.hypot(p1.x-p2.x,p1.y-p2.y)),z:prZ,tc:prV+(lineY()-cy)/prZ}}};
+ el.onpointermove=e=>{if(!pt.has(e.pointerId))return;pt.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(pt.size>=2&&pz){const[p1,p2]=[...pt.values()],d=Math.max(20,Math.hypot(p1.x-p2.x,p1.y-p2.y)),cy=(p1.y+p2.y)/2;prZ=Math.max(.012,Math.min(1.5,pz.z*d/pz.d));prV=prClampV(pz.tc-(lineY()-cy)/prZ)}
+   else if(pt.size==1&&!pz){prV=prClampV(v0+(e.clientY-y0)/prZ);prFollow()}else return;prDraw()};
+ el.onpointerup=el.onpointercancel=e=>{pt.delete(e.pointerId);if(pt.size==1){const q=[...pt.values()][0];y0=q.y;v0=prV;pz=null}if(!pt.size)pz=null};
+ el.addEventListener("wheel",e=>{if(!prInfo)return;e.preventDefault();if(e.ctrlKey){prZ=Math.max(.012,Math.min(1.5,prZ*Math.exp(-e.deltaY*.01)))}else{prV=prClampV(prV-e.deltaY/prZ);prFollow()}prDraw()},{passive:false})}
 {const el=$("ypMini");let drag=false;const at=e=>{const r=el.getBoundingClientRect(),a=prInfo.mT;prV=prClampV(a[0]+(1-(e.clientY-r.top)/r.height)*(a[prInfo.M]-a[0]));prFollow();prDraw()};
  el.onpointerdown=e=>{if(!prInfo)return;prStopPv();drag=true;try{el.setPointerCapture(e.pointerId)}catch(_){}at(e)};el.onpointermove=e=>{if(drag)at(e)};el.onpointerup=el.onpointercancel=()=>{drag=false}}
 // 試聴：今の位置から曲を流して、譜面を流す
@@ -1855,21 +1877,21 @@ async function prStretch(buf,s0,s1,r,onp){const sr=buf.sampleRate,ch=buf.numberO
   let ab;try{ab=new AudioBuffer({length:len,numberOfChannels:ch,sampleRate:sr})}catch(e){ab=dctx.createBuffer(ch,len,sr)}for(let c=0;c<ch;c++)ab.getChannelData(c).set(out[c].subarray(0,len));return ab}
 let prBusy=false;
 $("ypStart").onclick=async()=>{if(prBusy)return;if(!prInfo||!preset||prId!==(ysPick&&ysPick.id)){ysNope($("ypStart"));return}prStopPv();ysPress($("ypStart"),"start");
-  PR={ts:prCfg.ts,e:prCfg.e,r:prCfg.r,loop:prCfg.loop,ns:prCfg.r<1?prCfg.ns:0,n:1,sb:null};
-  if(PR.r<1){const p=preset,tE=prT(p,PR.e*4),B=prPre(PR.ts),key=[prId,Math.round(PR.ts),PR.e,PR.r].join("|");
+  PR={ts:prCfg.ts,te:prCfg.te,r:prCfg.r,loop:prCfg.loop,ns:prCfg.r<1?prCfg.ns:0,n:1,sb:null};
+  if(PR.r<1){const p=preset,tE=PR.te,B=prPre(PR.ts),key=[prId,Math.round(PR.ts),Math.round(PR.te),PR.r].join("|");
     if(!prCache||prCache.key!==key){prBusy=true;$("ypMsg").textContent="準備中… 0%";try{const st=Math.max(0,B-LEAD);const sb=await prStretch(ysBuf,st/1000,(tE-LEAD+2500)/1000,PR.r,f=>{$("ypMsg").textContent="準備中… "+Math.round(f*100)+"%"});prCache={key,sb,st}}catch(e){prCache=null}prBusy=false;$("ypMsg").textContent=""}
     if(prCache&&prCache.key==key){PR.sb=prCache.sb;PR.sbMs=prCache.st}}
   $("ysVeil").classList.add("on");setTimeout(()=>{pvStop(.2);$("ysSel").classList.add("hide");if(+$("mode").value!=2){$("mode").value=2;apply()}$("go").onclick();setTimeout(()=>$("ysVeil").classList.remove("on"),400)},250)};
 // 演奏の準備：選んだ区間のノーツだけを残し、遅い速さに合わせて時間を伸ばす。1小節前から曲を流す
 // 1小節ぶん前から曲を流す
 function prPre(ts){const a=prInfo.mT,m=prMeasAt(ts);return ts-(a[m]-a[m-1])}
-function prSetup(){const p=preset,r=PR.r,tS=PR.ts,tE=prT(p,PR.e*4),B=prPre(tS),mp=t=>LEAD+(t-B)/r;
+function prSetup(){const p=preset,r=PR.r,tS=PR.ts,tE=PR.te,B=prPre(tS),mp=t=>LEAD+(t-B)/r;
   N=N.filter(n=>n.t>=tS-3&&n.t<tE-3);for(const n of N){n.t=mp(n.t);if(n.d)n.d/=r;if(n.ticks)n.ticks=n.ticks.map(mp);if(n.path)for(const q of n.path)q.t=mp(q.t)}
   ysSplits=ysSplits.filter(q=>q.t1>tS&&q.t0<tE).map(q=>Object.assign({},q,{t0:mp(q.t0),t1:mp(q.t1)}));
   if(PR.sb){songSrc=actx.createBufferSource();songSrc.buffer=PR.sb;songSrc.connect(OUT);songSrc.start(t0+mp(LEAD+PR.sbMs)/1000,0)}
   else{try{songSrc.playbackRate.value=r}catch(e){}const pos=B-LEAD;if(pos>=0)songSrc.start(t0+LEAD/1000,pos/1000);else songSrc.start(t0+(LEAD-pos/r)/1000,0)}
   let end=mp(tE);for(const n of N)end=Math.max(end,n.t+(n.d||0));PR.end=end+600;
-  const bd=$("prBadge");if(bd.parentNode!==document.body)document.body.appendChild(bd);const q=prPos(PR.ts);bd.textContent=`稽古　${q.m}小節目${q.bt>.01?"の途中":""}〜${PR.e}小節　×${PR.r}`+(PR.r<1?(PR.ns?"（ノーツも遅く）":""):"")+(PR.loop?`　${PR.n}回目`:"");bd.classList.remove("hide")}
+  const bd=$("prBadge");if(bd.parentNode!==document.body)document.body.appendChild(bd);const q=prPos(PR.ts);const q2=prPos(PR.te);bd.textContent=`稽古　${q.m}小節目${q.bt>.01?"の途中":""}〜${q2.m}小節目${q2.bt>.01?"の途中":"の前"}まで　×${PR.r}`+(PR.r<1?(PR.ns?"（ノーツも遅く）":""):"")+(PR.loop?`　${PR.n}回目`:"");bd.classList.remove("hide")}
 function prAgain(){PR.n++;run=false;try{songSrc&&songSrc.stop()}catch(e){}restoreLanes();startRun(false)}
 addEventListener("resize",()=>{try{if(ysView=="prac")prDraw()}catch(e){}});
 async function playPick(){if(!ysPick||ysBusy)return;ysBusy=true;$("ycMsg").textContent="読み込み中…";
