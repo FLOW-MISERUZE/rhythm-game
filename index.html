@@ -543,6 +543,7 @@ summary{cursor:pointer;color:#cfd4ff}
 .ylStage .ypMas{position:absolute;left:calc(var(--u)*4);right:calc(var(--u)*4);top:calc(var(--u)*40);bottom:calc(var(--u)*20);z-index:2;background-position:center;background-size:contain;background-repeat:no-repeat;animation:yhBob 2.4s ease-in-out infinite;transform:none}
 .ylTop.yst,.ylPerf.yst{animation:ystIn2 .24s cubic-bezier(.12,.75,.25,1) both}
 #ysModel,#ysModelL{display:none!important}
+#ysBg3d::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 46%,rgba(0,0,0,0) 55%,rgba(30,16,8,.26) 100%)}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="bar"><button id="menuBtn" type="button">⚙ 設定</button><button id="stop" disabled>⏸ 一時停止</button></div>
@@ -757,7 +758,7 @@ summary{cursor:pointer;color:#cfd4ff}
 <div style="display:flex;align-items:end"><button id="d_reset" type="button">初期値に戻す</button></div>
 </div></details>
 <div id="dbg"></div>
-<div style="text-align:center;margin:18px 0 6px"><button type="button" onclick="location.reload()" style="padding:9px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:14px">🔄 更新</button><div style="opacity:.6;font-size:12px;margin-top:8px">アプデ回数: 74</div></div>
+<div style="text-align:center;margin:18px 0 6px"><button type="button" onclick="location.reload()" style="padding:9px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:14px">🔄 更新</button><div style="opacity:.6;font-size:12px;margin-top:8px">アプデ回数: 75</div></div>
 </div>
 </div>
 <script>
@@ -1815,13 +1816,14 @@ function buildLobby(){const S=new THREE.Scene(),G=new THREE.Group();S.add(G);
   const M=(c,o)=>{const m=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0},o||{}));m.envMapIntensity=.75;return m};
   const add=(g,m,x,y,z,ry,sh)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);if(ry)o.rotation.y=ry;o.receiveShadow=true;o.castShadow=!!sh;G.add(o);return o},box=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
   const flat=(w,h,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);o.rotation.x=-Math.PI/2;o.position.set(x,y,z);o.receiveShadow=true;G.add(o);return o};
-  const blackM=M(0x1c1b1e,{roughness:.35,metalness:.7}),whiteM=M(0xf3f0eb,{roughness:.55});
+  const blackM=M(0x1c1b1e,{roughness:.35,metalness:.7}),whiteM=M(0xf3f0eb,{roughness:.55}),GOLD=M(0xc9a25a,{roughness:.28,metalness:.9});
   // 部屋の大きさ：奥の壁、1階の高さ、2階の奥行き、天井
   const ZB=-14.2,H1=5.4,BD=3.8,HC=9.2,XL=-12.5,XR=13.5,ZF=ZB+BD;
   // 床：暗めの灰色の、磨いた大きな石のタイル
-  const floorT=tex(1024,1024,(g,w,h)=>{const n=4,s=w/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const v=rnd(-6,6);g.fillStyle=`rgb(${98+v},${96+v},${101+v})`;g.fillRect(i*s,j*s,s,s);
-      for(let k=0;k<2;k++){g.strokeStyle=`rgba(220,220,228,${rnd(.03,.07)})`;g.lineWidth=rnd(1,2.5);g.beginPath();let x=i*s+Math.random()*s,y=j*s;g.moveTo(x,y);for(let q=0;q<6;q++){x+=rnd(-40,40);y+=s/6;g.lineTo(x,y)}g.stroke()}}
-    speck(g,w,h,22000,.07,3);g.fillStyle="rgba(40,40,46,.6)";for(let i=0;i<=n;i++){g.fillRect(i*s-2,0,4,h);g.fillRect(0,i*s-2,w,4)}},[60/4.8,60/4.8]);
+  const floorT=tex(2048,2048,(g,w,h)=>{const n=2,s=w/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const v=rnd(-5,5),gr=g.createLinearGradient(i*s,j*s,i*s+s,j*s+s);gr.addColorStop(0,`rgb(${118+v},${113+v},${112+v})`);gr.addColorStop(1,`rgb(${104+v},${100+v},${101+v})`);g.fillStyle=gr;g.fillRect(i*s,j*s,s,s);
+      g.save();g.beginPath();g.rect(i*s,j*s,s,s);g.clip();for(let k=0;k<7;k++){const lt=Math.random()<.7;g.strokeStyle=lt?`rgba(235,230,226,${rnd(.05,.16)})`:`rgba(50,46,46,${rnd(.05,.12)})`;g.lineWidth=rnd(.8,3.5);g.shadowColor=g.strokeStyle;g.shadowBlur=rnd(2,10);
+        g.beginPath();let x=i*s+Math.random()*s,y=j*s-20;g.moveTo(x,y);const ang=rnd(-.6,.6);for(let q=0;q<10;q++){x+=Math.sin(ang)*s/10+rnd(-30,30);y+=s/10+rnd(-8,8);g.lineTo(x,y)}g.stroke()}g.restore();g.shadowBlur=0}
+    speck(g,w,h,40000,.05,2.5);g.fillStyle="rgba(46,42,42,.55)";for(let i=0;i<=n;i++){g.fillRect(i*s-2,0,4,h);g.fillRect(0,i*s-2,w,4)}g.fillStyle="rgba(255,250,245,.06)";for(let i=0;i<=n;i++){g.fillRect(i*s+2,0,1,h);g.fillRect(0,i*s+2,w,1)}},[60/2.4,60/2.4]);
   flat(60,60,M(0xffffff,{map:floorT,roughness:.2}),0,0,-4);
   const aoT=radialT("rgba(0,0,0,.6)","rgba(0,0,0,0)"),aoM=new THREE.MeshBasicMaterial({map:aoT,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
   const ao=(x,z,sx,sz,op)=>{const m=aoM.clone();m.opacity=op||1;const o=flat(sx,sz,m,x,.004,z);o.receiveShadow=false;return o};
@@ -1841,11 +1843,25 @@ function buildLobby(){const S=new THREE.Scene(),G=new THREE.Group();S.add(G);
   {const gl=new THREE.Mesh(new THREE.PlaneGeometry(30,WH),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.05,metalness:0,transparent:true,opacity:.1,depthWrite:false}));gl.position.set(0,WY,ZB-.04);G.add(gl)}
   // 2階の床（バルコニー）と黒い手すり
   add(box(30,.42,BD+.2),M(0xf1eee9),0,H1+.21,ZB+BD/2,0,true);add(box(30,.12,BD+.2),M(0xbdb5ad),0,H1-.06,ZB+BD/2);add(box(30,.06,.08),M(0xd8d0c6),0,H1+.44,ZF);
-  add(box(30,.07,.07),blackM,0,H1+1.12,ZF-.05);add(box(30,.04,.04),blackM,0,H1+.8,ZF-.05);add(box(30,.04,.04),blackM,0,H1+.5,ZF-.05);
-  {const n=60,im=new THREE.InstancedMesh(box(.05,.7,.05),blackM,n),d=new THREE.Object3D();for(let i=0;i<n;i++){d.position.set(-14.5+i*.5,H1+.77,ZF-.05);d.updateMatrix();im.setMatrixAt(i,d.matrix)}G.add(im)}
+  {const gm=new THREE.Mesh(new THREE.PlaneGeometry(30,.95),new THREE.MeshStandardMaterial({color:0xe6f2f6,roughness:.04,metalness:.1,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false}));gm.position.set(0,H1+.42+.5,ZF-.06);G.add(gm)}
+  add(box(30,.07,.12),M(0x8a5634,{roughness:.4}),0,H1+1.0,ZF-.06);add(box(30,.08,.07),GOLD,0,H1+.47,ZF-.06);
+  add(box(30,.03,.03),new THREE.MeshBasicMaterial({color:0xffe6bc}),0,H1-.14,ZF+.03);
+  {const lt=tex(16,128,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,"rgba(255,220,170,.85)");gr.addColorStop(1,"rgba(255,200,150,0)");g.fillStyle=gr;g.fillRect(0,0,w,h)});
+   const gp=new THREE.Mesh(new THREE.PlaneGeometry(30,1.1),new THREE.MeshBasicMaterial({map:lt,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.45,fog:false}));gp.position.set(0,H1-.7,ZF+.05);G.add(gp)}
+  // 天井の埋め込み照明（2階の床の下と、吹き抜けの天井）
+  {const dm=new THREE.MeshBasicMaterial({color:0xfff6e4}),dg=new THREE.CircleGeometry(.11,20);dg.rotateX(Math.PI/2);
+   const dl=(x,y,z,sz)=>{const o=new THREE.Mesh(dg,dm);o.position.set(x,y,z);G.add(o);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.35,fog:false}));sp.position.set(x,y-.05,z);sp.scale.set(sz,sz,1);G.add(sp)};
+   for(let x=-11.4;x<=12;x+=2.6)for(const z of[ZB+1.1,ZB+2.7])dl(x,H1-.13,z,.7);
+   for(let x=-10.4;x<=11;x+=3.6)for(let z=-6;z<=14;z+=4)dl(x,HC-.52,z,.9)}
   // 1階の奥の壁（白）と幅木
   const plT=tex(512,512,(g,w,h)=>{g.fillStyle="#efebe5";g.fillRect(0,0,w,h);speck(g,w,h,9000,.045,3)},[8,1.5]);
   add(box(30,H1,.3),M(0xffffff,{map:plT}),0,H1/2,ZB);add(box(30,.18,.06),M(0x2e2826,{roughness:.5}),0,.09,ZB+.17);
+  // 腰の高さまでの木の壁と、金色の細い見切り
+  {const wT=tex(512,128,(g,w,h)=>{g.fillStyle="#6a4430";g.fillRect(0,0,w,h);for(let i=0;i<70;i++){g.fillStyle=`rgba(${rnd(30,60)},${rnd(15,30)},10,${rnd(.08,.25)})`;g.fillRect(0,Math.random()*h,w,rnd(1,3))}g.fillStyle="rgba(30,16,8,.55)";for(let x=0;x<w;x+=128)g.fillRect(x,0,3,h);g.fillStyle="rgba(255,220,180,.08)";for(let x=0;x<w;x+=128)g.fillRect(x+3,0,2,h)},[6,1]);
+   const wM=M(0xffffff,{map:wT,roughness:.45});const seg=(x0,x1)=>{add(box(x1-x0,1.1,.05),wM,(x0+x1)/2,.55,ZB+.18);add(box(x1-x0,.04,.07),GOLD,(x0+x1)/2,1.12,ZB+.19)};
+   seg(-15,1.4-3.65);seg(1.4+3.65,15);
+   for(const sx of[XL+.17,XR-.17]){const o=add(box(40,1.1,.05),wM,sx,.55,0,Math.PI/2);add(box(40,.04,.07),GOLD,sx,1.12,0,Math.PI/2)}
+   for(let z=-10;z<=14;z+=6)for(const sx of[XL+.22,XR-.22]){add(new THREE.CylinderGeometry(.07,.05,.3,12),GOLD,sx,2.9,z);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.4,fog:false}));sp.position.set(sx,3.1,z);sp.scale.set(1.3,1.3,1);G.add(sp)}}
   // 真ん中奥：赤茶のタイルの壁（上から照らされて明るい）
   const brickT=tex(1024,768,(g,w,h)=>{g.fillStyle="#3e2219";g.fillRect(0,0,w,h);const bw=96,bh=48;for(let r=0,y=0;y<h;y+=bh,r++)for(let x=-(r%2)*bw/2;x<w;x+=bw){const v=Math.random();g.fillStyle=`hsl(${10+v*10},${42+v*16}%,${26+v*16}%)`;g.fillRect(x+3,y+3,bw-6,bh-6);
       g.fillStyle=`rgba(255,210,170,${rnd(.03,.09)})`;g.fillRect(x+3,y+3,bw-6,3)}speck(g,w,h,8000,.07,2);
@@ -1856,8 +1872,11 @@ function buildLobby(){const S=new THREE.Scene(),G=new THREE.Group();S.add(G);
   // 紫の椅子が2脚（タイルの壁の前）
   for(const x of[BX-.6,BX+.6]){const z=ZB+1.2,pm=M(0x5b3a92,{roughness:.6}),pm2=M(0x6c48a8,{roughness:.6});add(box(.82,.38,.75),pm,x,.33,z,0,true);add(box(.82,.95,.16),pm2,x,.78,z-.32,0,true);
     for(const sd of[-1,1])add(box(.12,.55,.75),pm,x+sd*.41,.42,z,0,true);ao(x,z,1.6,1.6,.7)}
+  {const rT=tex(512,320,(g,w,h)=>{g.fillStyle="#3a2440";g.fillRect(0,0,w,h);g.strokeStyle="rgba(214,176,110,.7)";g.lineWidth=6;g.strokeRect(18,18,w-36,h-36);g.lineWidth=2;g.strokeRect(34,34,w-68,h-68);
+     g.fillStyle="rgba(214,176,110,.35)";for(let i=0;i<5;i++){g.beginPath();g.arc(w/2,h/2,20+i*22,0,7);g.lineWidth=2;g.strokeStyle="rgba(214,176,110,.3)";g.stroke()}speck(g,w,h,6000,.06,2)});
+   const rg=flat(3.4,2.2,M(0xffffff,{map:rT,roughness:.95}),1.4,.006,ZB+1.25);rg.receiveShadow=true}
   // 柱：奥の白い柱、手前左の太い柱、右手前の暗い柱
-  for(const [x,z,w,c,h]of[[-7.6,ZB+.7,1.1,0,H1],[5.6,ZB+.7,1.1,0,H1],[11.4,ZB+.7,1.1,0,H1],[-7.6,CP.z-6.4,1.3,0,HC],[8.8,CP.z-7.2,1,1,HC]]){const cm=c?M(0x2a2a30,{roughness:.4,metalness:.3}):whiteM;add(box(w,h,w),cm,x,h/2,z,0,true);add(box(w+.2,.25,w+.2),c?blackM:M(0xe2ddd6,{roughness:.5}),x,.125,z,0,true);ao(x,z,w*2.6,w*2.6,.75)}
+  for(const [x,z,w,c,h]of[[-7.6,ZB+.7,1.1,0,H1],[5.6,ZB+.7,1.1,0,H1],[11.4,ZB+.7,1.1,0,H1],[-7.6,CP.z-6.4,1.3,0,HC],[8.8,CP.z-7.2,1,1,HC]]){const cm=c?M(0x2a2a30,{roughness:.4,metalness:.3}):whiteM;add(box(w,h,w),cm,x,h/2,z,0,true);add(box(w+.2,.25,w+.2),c?blackM:M(0xe2ddd6,{roughness:.5}),x,.125,z,0,true);add(box(w+.1,.07,w+.1),GOLD,x,Math.min(h,H1)-.35,z);ao(x,z,w*2.6,w*2.6,.75)}
   // 左右の壁と扉
   add(box(.3,HC,40),M(0xffffff,{map:plT}),XL,HC/2,0);add(box(.06,2.8,1.6),M(0x241f1d,{roughness:.4}),XL+.18,1.4,-4.5);add(box(.08,2.95,1.8),M(0xc8bfb4),XL+.16,1.47,-4.5);
   add(box(.3,HC,40),M(0xffffff,{map:plT}),XR,HC/2,0);
@@ -1877,8 +1896,11 @@ function buildLobby(){const S=new THREE.Scene(),G=new THREE.Group();S.add(G);
    for(let i=0;i<n;i++){const o=new THREE.Mesh(sg,[trM,sdM]);o.position.set(cx,i*rise,cz);o.rotation.y=a0+i*dA;o.castShadow=true;o.receiveShadow=true;G.add(o)}
    const m=n*6,pos=[],idx=[],top=[];for(let k=0;k<=m;k++){const a=a0+k*(n*dA)/m,y=rise+k*(n-1)*rise/m,x=cx+R*Math.cos(a),z=cz-R*Math.sin(a);pos.push(x,y,z,x,y+1.0,z);top.push(new THREE.Vector3(x,y+1.0,z));if(k<m){const b=k*2;idx.push(b,b+1,b+2,b+1,b+3,b+2)}}
    const gg=new THREE.BufferGeometry();gg.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));gg.setIndex(idx);gg.computeVertexNormals();
-   const glass=new THREE.Mesh(gg,new THREE.MeshStandardMaterial({color:0xd6ecf4,roughness:.05,metalness:.1,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false}));G.add(glass);
-   add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(top),200,.03,6),blackM,0,0,0);ao(cx,cz,5,5,.6)}
+   const glass=new THREE.Mesh(gg,new THREE.MeshStandardMaterial({color:0xd6ecf4,roughness:.05,metalness:.1,transparent:true,opacity:.14,side:THREE.DoubleSide,depthWrite:false}));G.add(glass);
+   add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(top),200,.04,8),M(0x8a5634,{roughness:.4}),0,0,0);
+   {const p2=[],i2=[];for(let k=0;k<=m;k++){const a=a0+k*(n*dA)/m,y=rise+k*(n-1)*rise/m,x=cx+(R+.02)*Math.cos(a),z=cz-(R+.02)*Math.sin(a);p2.push(x,y-.34,z,x,y+.03,z);if(k<m){const q=k*2;i2.push(q,q+1,q+2,q+1,q+3,q+2)}}
+    const bg=new THREE.BufferGeometry();bg.setAttribute("position",new THREE.Float32BufferAttribute(p2,3));bg.setIndex(i2);bg.computeVertexNormals();const bm=new THREE.Mesh(bg,M(0x3a2c22,{roughness:.35,metalness:.6,side:THREE.DoubleSide}));bm.castShadow=true;G.add(bm)}
+   for(let y=1.6;y<HC;y+=1.9){const t=new THREE.Mesh(new THREE.TorusGeometry(core+.015,.022,8,48),new THREE.MeshBasicMaterial({color:0xffdcaa}));t.rotation.x=Math.PI/2;t.position.set(cx,y,cz);G.add(t)}ao(cx,cz,5,5,.6)}
   // 左：壁ぞいのまっすぐな階段
   {const n=20,rs=(H1+.42)/n,rn=.48,sx=XL+1.2;for(let i=0;i<n;i++){add(box(1.6,rs,rn+.02),M(0xc88a4e,{roughness:.55}),sx,rs*(i+.5),-1.5-i*rn,0,true)}
    const len=Math.hypot(n*rs,n*rn),rl=add(new THREE.PlaneGeometry(len,1),new THREE.MeshStandardMaterial({color:0xd6ecf4,roughness:.05,transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false}),sx+.8,n*rs/2+.6,-1.5-n*rn/2+.24,Math.PI/2);rl.rotation.order="YXZ";rl.rotation.x=0;rl.rotateZ(Math.atan2(n*rs,n*rn))}
@@ -1889,7 +1911,7 @@ function buildLobby(){const S=new THREE.Scene(),G=new THREE.Group();S.add(G);
   add(new THREE.CylinderGeometry(.34,.26,.62,16),M(0xeeeae4,{roughness:.4}),12.4,.31,ZB+5,0,true);
   // 人影（ぼんやりした形）
   const ppl=(x,y,z,c,s)=>{const m=M(c,{roughness:.8});add(new THREE.CapsuleGeometry(.17*s,.62*s,4,10),m,x,y+.62*s,z,0,true);add(new THREE.SphereGeometry(.13*s,14,10),M(0x2e2220),x,y+1.2*s,z,0,true);
-    for(const sd of[-1,1])add(new THREE.CapsuleGeometry(.065*s,.5*s,3,8),M(0x2a2a30),x+sd*.08*s,y+.3*s,z,0,true)};
+    for(const sd of[-1,1]){add(new THREE.CapsuleGeometry(.065*s,.5*s,3,8),M(0x2a2a30),x+sd*.08*s,y+.3*s,z,0,true);const ar=add(new THREE.CapsuleGeometry(.05*s,.46*s,3,8),m,x+sd*.22*s,y+.78*s,z,0,true);ar.rotation.z=sd*.12}};
   ppl(-2.6,0,ZB+4.4,0x3a3048,1);ppl(9.3,0,ZB+5.4,0x2a3050,1);
   for(const [x,c]of[[-1.4,0x2a2a44],[3.4,0x4a2a3a],[7.6,0x3a2a2a]])ppl(x,H1+.42,ZB+1.6,c,1);
   const leafTex=(c1,c2,kind)=>tex(256,256,(g,w,h)=>{g.translate(128,252);const gr=g.createLinearGradient(0,0,0,-240);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr;
@@ -1905,7 +1927,7 @@ function buildLobby(){const S=new THREE.Scene(),G=new THREE.Group();S.add(G);
   const lg=new THREE.PlaneGeometry(1,1);lg.translate(0,.5,0);
   const leaf=(m,x,y,z,sx,sy,ry,rx,rz)=>{const l=new THREE.Mesh(lg,m);l.position.set(x,y,z);l.scale.set(sx,sy,1);l.rotation.order="YXZ";l.rotation.y=ry;l.rotation.x=rx;l.rotation.z=rz||0;l.castShadow=true;l.receiveShadow=true;G.add(l);return l};
 
-  const n0=G.children.length;
+  const n0=G.children.length;const FL=[];
   // 花壇：灰色の石の台、明るい木の縁（8枚の板）、内側の石の壁、土、まばらな植物
   const px=CP.x,pz=CP.z-3.8,T8=Math.tan(Math.PI/8);
   const tileT=tex(512,256,(g,w,h)=>{g.fillStyle="#6a6660";g.fillRect(0,0,w,h);speck(g,w,h,12000,.16,3);g.fillStyle="rgba(40,38,36,.5)";for(let x=0;x<w;x+=64)g.fillRect(x,0,3,h);for(let y=0;y<h;y+=64)g.fillRect(0,y,w,3)},[6,1]);
@@ -1931,6 +1953,11 @@ function buildLobby(){const S=new THREE.Scene(),G=new THREE.Group();S.add(G);
     const sc=rnd(.42,.68);leaf(LM[3+(i%2)],tx,ty,tz,sc*.95,sc,-a+Math.PI/2,-(.9+rnd(0,.5)),rnd(-.3,.3))}
   for(let i=0;i<14;i++){const a=Math.random()*Math.PI*2,sc=.6+Math.random()*.4;leaf(LM[2],px+Math.cos(a)*.25,.6,pz+Math.sin(a)*.25,sc*.35,sc*1.3,a,-(.15+Math.random()*.4))}
 
+  add(new THREE.CylinderGeometry(2.45,2.45,.03,8),GOLD,px,.345,pz,Math.PI/8);
+  {const lm=new THREE.MeshBasicMaterial({color:0xffd9a0});for(let k=0;k<8;k++){const a=k*Math.PI/4;add(box(2*2.3*Math.tan(Math.PI/8),.025,.03),lm,px+Math.sin(a)*2.3,.325,pz+Math.cos(a)*2.3,a)}}
+  {const fT=tex(128,128,(g,w,h)=>{g.translate(64,64);for(let k=0;k<5;k++){g.rotate(Math.PI*2/5);const gr=g.createRadialGradient(0,-26,2,0,-26,26);gr.addColorStop(0,"#fff4f8");gr.addColorStop(1,"#f2a6c4");g.fillStyle=gr;g.beginPath();g.ellipse(0,-26,17,27,0,0,7);g.fill()}g.fillStyle="#f6d25a";g.beginPath();g.arc(0,0,11,0,7);g.fill()});
+   const fM=new THREE.MeshStandardMaterial({map:fT,alphaTest:.4,side:THREE.DoubleSide,roughness:.6});const fg=new THREE.PlaneGeometry(.16,.16);
+   for(let i=0;i<46;i++){const a=Math.random()*7,r=.3+Math.random()*1.25,o=new THREE.Mesh(fg,fM);o.position.set(px+Math.cos(a)*r,.72+Math.random()*.35,pz+Math.sin(a)*r);o.rotation.set(-Math.PI/2+rnd(-.5,.5),0,rnd(0,6));o.castShadow=true;G.add(o)}}
   // 花壇をひとまわり小さく、まとめて縮める
   {const PG=new THREE.Group();PG.position.set(px,0,pz);PG.scale.set(.72,.85,.72);for(const o of G.children.slice(n0)){G.remove(o);o.position.x-=px;o.position.z-=pz;PG.add(o)}G.add(PG)}
   // 吊り下げの丸い照明（吹き抜けの高い所）
