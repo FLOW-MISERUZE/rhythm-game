@@ -757,7 +757,7 @@ summary{cursor:pointer;color:#cfd4ff}
 <div style="display:flex;align-items:end"><button id="d_reset" type="button">初期値に戻す</button></div>
 </div></details>
 <div id="dbg"></div>
-<div style="text-align:center;margin:18px 0 6px"><button type="button" onclick="location.reload()" style="padding:9px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:14px">🔄 更新</button><div style="opacity:.6;font-size:12px;margin-top:8px">アプデ回数: 72</div></div>
+<div style="text-align:center;margin:18px 0 6px"><button type="button" onclick="location.reload()" style="padding:9px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:14px">🔄 更新</button><div style="opacity:.6;font-size:12px;margin-top:8px">アプデ回数: 73</div></div>
 </div>
 </div>
 <script>
@@ -1810,7 +1810,7 @@ function tex(w,h,draw,rep,lin){const c=document.createElement("canvas");c.width=
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function speck(g,w,h,n,a,sz){for(let i=0;i<n;i++){const v=Math.random()<.5?255:0;g.fillStyle=`rgba(${v},${v},${v},${a*Math.random()})`;const s=rnd(1,sz);g.fillRect(Math.random()*w,Math.random()*h,s,s)}}
 function radialT(inner,outer){return tex(256,256,(g,w,h)=>{const gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,inner);gr.addColorStop(.55,inner.replace(/[\d.]+\)$/,m=>(parseFloat(m)*.55)+")"));gr.addColorStop(1,outer);g.fillStyle=gr;g.fillRect(0,0,w,h)})}
-const CP=new THREE.Vector3(.4,0,3.9); // キャラクターの立つ位置：花壇の中心から、カメラの方へまっすぐ出た所
+const CP=new THREE.Vector3(.4,0,9.9); // キャラクターの立つ位置：花壇の中心から、カメラの方へまっすぐ出た所
 function buildLobby(){const S=new THREE.Scene(),G=new THREE.Group();S.add(G);
   const M=(c,o)=>{const m=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0},o||{}));m.envMapIntensity=.75;return m};
   const add=(g,m,x,y,z,ry,sh)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);if(ry)o.rotation.y=ry;o.receiveShadow=true;o.castShadow=!!sh;G.add(o);return o},box=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
@@ -1857,10 +1857,10 @@ function buildLobby(){const S=new THREE.Scene(),G=new THREE.Group();S.add(G);
   for(const x of[BX-.6,BX+.6]){const z=ZB+1.2,pm=M(0x5b3a92,{roughness:.6}),pm2=M(0x6c48a8,{roughness:.6});add(box(.82,.38,.75),pm,x,.33,z,0,true);add(box(.82,.95,.16),pm2,x,.78,z-.32,0,true);
     for(const sd of[-1,1])add(box(.12,.55,.75),pm,x+sd*.41,.42,z,0,true);ao(x,z,1.6,1.6,.7)}
   // 柱：奥の白い柱、手前左の太い柱、右手前の暗い柱
-  for(const [x,z,w,c,h]of[[-7.6,ZB+.7,1.1,0,H1],[5.6,ZB+.7,1.1,0,H1],[11.4,ZB+.7,1.1,0,H1],[-7.4,-.4,1.3,0,HC],[8.6,-1.2,1,1,HC]]){const cm=c?M(0x2a2a30,{roughness:.4,metalness:.3}):whiteM;add(box(w,h,w),cm,x,h/2,z,0,true);add(box(w+.2,.25,w+.2),c?blackM:M(0xe2ddd6,{roughness:.5}),x,.125,z,0,true);ao(x,z,w*2.6,w*2.6,.75)}
+  for(const [x,z,w,c,h]of[[-7.6,ZB+.7,1.1,0,H1],[5.6,ZB+.7,1.1,0,H1],[11.4,ZB+.7,1.1,0,H1],[-7.6,CP.z-6.4,1.3,0,HC],[8.8,CP.z-7.2,1,1,HC]]){const cm=c?M(0x2a2a30,{roughness:.4,metalness:.3}):whiteM;add(box(w,h,w),cm,x,h/2,z,0,true);add(box(w+.2,.25,w+.2),c?blackM:M(0xe2ddd6,{roughness:.5}),x,.125,z,0,true);ao(x,z,w*2.6,w*2.6,.75)}
   // 左右の壁と扉
-  add(box(.3,HC,30),M(0xffffff,{map:plT}),XL,HC/2,-2);add(box(.06,2.8,1.6),M(0x241f1d,{roughness:.4}),XL+.18,1.4,-4.5);add(box(.08,2.95,1.8),M(0xc8bfb4),XL+.16,1.47,-4.5);
-  add(box(.3,HC,30),M(0xffffff,{map:plT}),XR,HC/2,-2);
+  add(box(.3,HC,40),M(0xffffff,{map:plT}),XL,HC/2,0);add(box(.06,2.8,1.6),M(0x241f1d,{roughness:.4}),XL+.18,1.4,-4.5);add(box(.08,2.95,1.8),M(0xc8bfb4),XL+.16,1.47,-4.5);
+  add(box(.3,HC,40),M(0xffffff,{map:plT}),XR,HC/2,0);
   // 額縁の絵（自作の抽象画）
   const artT=tex(320,200,(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,"#3a2a2a");gr.addColorStop(1,"#6a4a3a");g.fillStyle=gr;g.fillRect(0,0,w,h);for(let i=0;i<9;i++){g.fillStyle=`hsla(${rnd(20,50)},${rnd(40,70)}%,${rnd(50,80)}%,.45)`;g.beginPath();g.arc(rnd(0,w),rnd(h*.3,h),rnd(14,50),0,7);g.fill()}
     g.fillStyle="rgba(255,240,210,.5)";g.fillRect(w*.42,h*.2,w*.16,h*.5)});
@@ -1906,7 +1906,7 @@ function buildLobby(){const S=new THREE.Scene(),G=new THREE.Group();S.add(G);
   const leaf=(m,x,y,z,sx,sy,ry,rx,rz)=>{const l=new THREE.Mesh(lg,m);l.position.set(x,y,z);l.scale.set(sx,sy,1);l.rotation.order="YXZ";l.rotation.y=ry;l.rotation.x=rx;l.rotation.z=rz||0;l.castShadow=true;l.receiveShadow=true;G.add(l);return l};
 
   // 花壇：灰色の石の台、明るい木の縁（8枚の板）、内側の石の壁、土、まばらな植物
-  const px=CP.x,pz=CP.z-6.2,T8=Math.tan(Math.PI/8);
+  const px=CP.x,pz=CP.z-5.2,T8=Math.tan(Math.PI/8);
   const tileT=tex(512,256,(g,w,h)=>{g.fillStyle="#6a6660";g.fillRect(0,0,w,h);speck(g,w,h,12000,.16,3);g.fillStyle="rgba(40,38,36,.5)";for(let x=0;x<w;x+=64)g.fillRect(x,0,3,h);for(let y=0;y<h;y+=64)g.fillRect(0,y,w,3)},[6,1]);
   add(new THREE.CylinderGeometry(2.36,2.42,.34,8),M(0xffffff,{map:tileT,roughness:.55}),px,.17,pz,Math.PI/8,true);
   const slT=tex(512,64,(g,w,h)=>{g.fillStyle="#f2a640";g.fillRect(0,0,w,h);for(let i=0;i<60;i++){g.fillStyle=`rgba(${rnd(150,190)},${rnd(80,100)},20,${rnd(.05,.22)})`;g.fillRect(0,Math.random()*h,w,rnd(1,3))}
@@ -1932,14 +1932,14 @@ function buildLobby(){const S=new THREE.Scene(),G=new THREE.Group();S.add(G);
 
   // 吊り下げの丸い照明（吹き抜けの高い所）
   const lampM=new THREE.MeshBasicMaterial({color:0xfffaf0}),cabM=new THREE.MeshBasicMaterial({color:0x2a2a2a});
-  for(const [x,y,z]of[[-8.4,7.2,-6],[-6,6.6,-8.6],[-3.6,7.4,-5.2],[-1.4,6.7,-8.2],[.9,7.5,-6.2],[3.2,6.6,-9],[5.5,7.3,-5.6],[7.8,6.7,-8.4],[10,7.4,-6.4],[-9.8,6.8,-9.4],[-2.4,7.9,-2.2],[2.6,8,-1.6],[7,7.9,-2.6],[-6.6,8,-2]]){
+  for(const [x,y,z]of[[-8.4,7.2,-6],[-6,6.6,-8.6],[-3.6,7.4,-5.2],[-1.4,6.7,-8.2],[.9,7.5,-6.2],[3.2,6.6,-9],[5.5,7.3,-5.6],[7.8,6.7,-8.4],[10,7.4,-6.4],[-9.8,6.8,-9.4],[-2.4,7.9,-2.2],[2.6,8,-1.6],[7,7.9,-2.6],[-6.6,8,-2],[-4.2,8.1,1.8],[1.2,8.2,2.6],[5.4,8.1,1.2],[-8.6,8,3.4],[9.4,8.1,3.8]]){
     add(new THREE.SphereGeometry(.34,24,16),lampM,x,y,z);add(new THREE.CylinderGeometry(.2,.27,.16,20),blackM,x,y+.32,z);add(new THREE.CylinderGeometry(.01,.01,HC-y,4),cabM,x,y+(HC-y)/2+.3,z);
     const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.5,fog:false}));sp.position.set(x,y,z);sp.scale.set(2,2,1);G.add(sp)}
   // 明かり
   G.add(new THREE.HemisphereLight(0xfff6ec,0x6e6460,1.15));
-  const d=new THREE.DirectionalLight(0xfff4e6,2.1);d.position.set(6,16,7);d.target.position.set(.4,0,-4);G.add(d);G.add(d.target);
-  d.castShadow=true;d.shadow.mapSize.set(2048,2048);const sc=d.shadow.camera;sc.left=-19;sc.right=19;sc.top=19;sc.bottom=-19;sc.near=1;sc.far=60;d.shadow.bias=-.0004;d.shadow.normalBias=.04;sc.updateProjectionMatrix();
-  for(const [x,y,z,c,i,r]of[[BX-1.6,3.8,ZB+1.4,0xffb070,9,8],[BX+1.6,3.8,ZB+1.4,0xffb070,9,8],[.4,7,-3,0xfff0d8,14,22]]){const p=new THREE.PointLight(c,i,r,1.4);p.position.set(x,y,z);G.add(p)}
+  const d=new THREE.DirectionalLight(0xfff4e6,2.1);d.position.set(6,16,7);d.target.position.set(.4,0,-1);G.add(d);G.add(d.target);
+  d.castShadow=true;d.shadow.mapSize.set(2048,2048);const sc=d.shadow.camera;sc.left=-24;sc.right=24;sc.top=24;sc.bottom=-24;sc.near=1;sc.far=70;d.shadow.bias=-.0004;d.shadow.normalBias=.04;sc.updateProjectionMatrix();
+  for(const [x,y,z,c,i,r]of[[BX-1.6,3.8,ZB+1.4,0xffb070,9,8],[BX+1.6,3.8,ZB+1.4,0xffb070,9,8],[.4,7,1,0xfff0d8,16,26]]){const p=new THREE.PointLight(c,i,r,1.4);p.position.set(x,y,z);G.add(p)}
   S.background=new THREE.Color(0x3a302c);S.fog=new THREE.Fog(0x9a8f86,26,75);
   const blob=flat(1.25,.95,new THREE.MeshBasicMaterial({map:radialT("rgba(20,14,12,.72)","rgba(0,0,0,0)"),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6}),CP.x,.006,CP.z);blob.receiveShadow=false;blob.visible=false;
   S.userData={G,blob};return S}
@@ -1962,11 +1962,11 @@ function bgSize(){const w=BG.cv.clientWidth,h=BG.cv.clientHeight;if(!w||!h)retur
   if(BG.cv.width!==W||BG.cv.height!==H){BG.R.setSize(w,h,false);BG.full=true}if(BG.snap.width!==W||BG.snap.height!==H){BG.snap.width=W;BG.snap.height=H;BG.snapOK=false}
   BG.cam.aspect=w/h;return true}
 // カメラの位置：ロビーではキャラクターを真ん中に、ホームでは左に置く
-// カメラは水平に向けて、キャラクターから離して引きで写す（花壇もいっしょに小さく写る）
+// カメラは水平。キャラクターと花壇はロビーの手前側にあり、奥の壁や階段は遠くに見える
 function camFor(mode,o){const hy=BG.vrm?(BG.vrm.scene.userData.headY||1.35):1.35,a=BG.cam.aspect||1.45,F=36,tn=Math.tan(F*Math.PI/360);
-  if(mode=="lobby"){const h=.85,cy=hy+.42-h,d=h/tn;o.f=F;o.p.set(CP.x,cy,CP.z+d);o.t.set(CP.x,cy,CP.z)}
+  if(mode=="lobby"){const h=.62,cy=hy+.36-h,d=h/tn;o.f=F;o.p.set(CP.x,cy,CP.z+d);o.t.set(CP.x,cy,CP.z)}
   else if(mode=="home"){const h=.5,cy=hy-.1,d=h/tn,ox=.42*a*h;o.f=F;o.p.set(CP.x+ox,cy,CP.z+d);o.t.set(CP.x+ox,cy,CP.z)}
-  else{o.f=38;o.p.set(2.2,2.1,3.6);o.t.set(6.8,2.9,-12)}return o}
+  else{o.f=38;o.p.set(3.6,2.1,1.2);o.t.set(7,2.9,-12)}return o}
 const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
 function camApply(now){const T=camFor(BG.mode,BG.tmp),c=BG.cur;
   if(BG.from){let k=(now-BG.t0)/BG.dur;if(k>=1){BG.from=null;c.p.copy(T.p);c.t.copy(T.t);c.f=T.f}else{k=ease(Math.max(0,k));const f=BG.from;c.p.lerpVectors(f.p,T.p,k);c.t.lerpVectors(f.t,T.t,k);c.f=f.f+(T.f-f.f)*k}}
