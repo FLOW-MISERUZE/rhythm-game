@@ -580,6 +580,8 @@ summary{cursor:pointer;color:#cfd4ff}
 #yvPrac.follow .pqSet{opacity:.35;pointer-events:none}
 #yvPrac .pqVal{cursor:pointer}
 .pqLeft{gap:calc(var(--u)*8)}.pqRow{padding:calc(var(--u)*6) calc(var(--u)*12)}
+#ysVeil:not(.on) .ld i,#ysVeil:not(.on) .ld *{animation-play-state:paused!important}
+#ysSel.hide *{animation-play-state:paused!important}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="bar"><button id="menuBtn" type="button">⚙ 設定</button><button id="stop" disabled>⏸ 一時停止</button></div>
@@ -735,6 +737,8 @@ summary{cursor:pointer;color:#cfd4ff}
 <div><div class="ysT">PERFECT✦表示</div><div class="ysRad" data-r="pf"><button type="button" data-v="1">ON</button><button type="button" data-v="0">OFF</button></div></div>
 <div><div class="ysT">PERFECT✦継続表示</div><div class="ysRad" data-r="apk"><button type="button" data-v="1">ON</button><button type="button" data-v="0">OFF</button></div></div></div>
 <div class="ysT">達成率表示</div><div class="ysRad" data-r="ach"><button type="button" data-v="0">加算表示</button><button type="button" data-v="1">減算表示</button><button type="button" data-v="2">OFF</button></div>
+<div class="ysT">フレームレート（熱くなるときは下げる）</div><div class="ysRad" data-r="fps"><button type="button" data-v="120">120</button><button type="button" data-v="60">60</button><button type="button" data-v="30">30</button></div>
+<div class="ysT">画質（熱くなるときは下げる）</div><div class="ysRad" data-r="q"><button type="button" data-v="2">高</button><button type="button" data-v="1.5">標準</button><button type="button" data-v="1">省電力</button></div>
 <div class="ysT">タップエフェクト表示</div><div class="ysRad" data-r="fx"><button type="button" data-v="2">通常</button><button type="button" data-v="1">控えめ</button><button type="button" data-v="0">なし</button></div>
 <div class="ysSec" style="margin-top:calc(var(--u)*26)">譜面オプション</div>
 <div class="ysT">スプリットランダム</div><div class="ysRad" data-r="sr"><button type="button" data-v="1">ON</button><button type="button" data-v="0">OFF</button></div></div>
@@ -811,7 +815,7 @@ summary{cursor:pointer;color:#cfd4ff}
 <div style="display:flex;align-items:end"><button id="d_reset" type="button">初期値に戻す</button></div>
 </div></details>
 <div id="dbg"></div>
-<div style="text-align:center;margin:18px 0 6px"><button type="button" onclick="location.reload()" style="padding:9px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:14px">🔄 更新</button><div style="opacity:.6;font-size:12px;margin-top:8px">アプデ回数: 82</div></div>
+<div style="text-align:center;margin:18px 0 6px"><button type="button" onclick="location.reload()" style="padding:9px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:14px">🔄 更新</button><div style="opacity:.6;font-size:12px;margin-top:8px">アプデ回数: 83</div></div>
 </div>
 </div>
 <script>
@@ -823,7 +827,7 @@ const DD=[{sub:16,pr:.6,hold:.18,hmin:1,hmax:2,chord:.18,pin:.12},{sub:0,pr:.85,
 const DIFF=JSON.parse(JSON.stringify(DD));
 try{JSON.parse(localStorage.getItem("g20d2")||"[]").forEach((d,i)=>{if(DIFF[i]&&d)Object.assign(DIFF[i],d)})}catch(e){}
 const SK=["speed","yspeed","yspawn","off","spawn","lnw","lanes","diff","bpm","key","skin","tapsnd","view","mode","tapfx"];
-const S={speed:10,yspeed:5.5,yspawn:0,yacc:1,off:0,spawn:0,lnw:130,lanes:4,diff:0,bpm:150,tap:1,key:0,metro:1,skin:0,tapsnd:0,view:0,mode:0,tapfx:1,ydark:100,ysline:100,ycut:0,ylw:100,ynth:10,yfs:0,ysync:1,ykb:1,ypf:1,yapk:1,yach:0};
+const S={speed:10,yspeed:5.5,yspawn:0,yacc:1,off:0,spawn:0,lnw:130,lanes:4,diff:0,bpm:150,tap:1,key:0,metro:1,skin:0,tapsnd:0,view:0,mode:0,tapfx:1,ydark:100,ysline:100,ycut:0,ylw:100,ynth:10,yfs:0,ysync:1,ykb:1,ypf:1,yapk:1,yach:0,yfps:60,yq:1.5};
 try{Object.assign(S,JSON.parse(localStorage.getItem("g20")||"{}"))}catch(e){}
 if(!S.v2){S.v2=1;if(S.lnw<=110)S.lnw=130}
 if(!S.v3){S.v3=1;S.lnw=0}
@@ -834,7 +838,7 @@ let actx,t0=0,run=false,N=[],cnt=[0,0,0,0,0,0],combo=0,maxc=0,score=0,lastJ=null
 function fit(){const vv=window.visualViewport;W0=Math.round(vv&&vv.width?vv.width:window.innerWidth);H=Math.round(vv&&vv.height?vv.height:window.innerHeight);
   JY=ys?Math.round(H*.745):H-Math.round(H*.24);NZ=JY*.047;HZ=H*.05;SC=Math.max(.8,Math.min(1.6,H/620,W0/760));
   if(ys){LWe=Math.max(40,Math.floor(Math.min(W0*.84,H*1.3)/4*(S.ylw||100)/100));LWe=Math.min(LWe,Math.floor(W0*.985/4));X0=Math.round((W0-4*LWe)/2);bgC=null}else LWe=S.lnw?Math.max(20,Math.min(S.lnw,Math.floor(W0/S.lanes))):Math.max(20,Math.floor(Math.min(W0*.6,H*.95)/S.lanes));if(!ys)X0=Math.round((W0-S.lanes*LWe)/2);
-  const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W0*dpr;cv.height=H*dpr;cv.style.width=W0+"px";cv.style.height=H+"px";ctx.setTransform(dpr,0,0,dpr,0,0)}
+  const dpr=Math.min(ys?Math.max(1,Math.min(2,+S.yq||1.5)):2,window.devicePixelRatio||1);cv.width=Math.round(W0*dpr);cv.height=Math.round(H*dpr);cv.style.width=W0+"px";cv.style.height=H+"px";ctx.setTransform(dpr,0,0,dpr,0,0)}
 function apply(){
   for(const k of SK){S[k]=+$(k).value;const v=$("v"+k);if(v)v.textContent=S[k]}
   $("vlnw").textContent=S.lnw||"自動";
@@ -1372,8 +1376,10 @@ function hud(fin,msg){if(!fin)return;
   const tot=cnt.reduce((a,b)=>a+b,0),acc=tot?score/tot:0;
   $("st").innerHTML=`P+ ${cnt[0]} ／ P ${cnt[1]} ／ GREAT ${cnt[2]} ／ GOOD ${cnt[3]} ／ BAD ${cnt[4]} ／ MISS ${cnt[5]} ｜ MAX COMBO ${maxc} ｜ 達成率 ${(acc*100).toFixed(2)}% ｜ スコア ${pts.toLocaleString()}`+(fin?`　<b>${msg||"停止しました"}</b>`:"");
 }
+let lastFr=0;
 function loop(){
   if(!run)return;
+  {const cap=ys?(+S.yfps||60):0;if(cap&&cap<120){const tn=performance.now();if(tn-lastFr<1000/cap*.85){requestAnimationFrame(loop);return}lastFr=tn}}
   if(paused){const tn=performance.now();if(cdEnd){const left=cdEnd-tn;if(left<=0){p0+=tn-pauseAt;paused=false;cdEnd=0;cdNum=0;try{actx.resume()}catch(e){}
       if(reAudio){reAudio=false;t0=actx.currentTime-(actx.outputLatency||actx.baseLatency||0)-frozen/1000;
         if(musicRun){const buf=ys?ysBuf:songBuf;try{songSrc&&songSrc.stop()}catch(e){}songSrc=actx.createBufferSource();songSrc.buffer=buf;songSrc.connect(OUT);const st=t0+LEAD/1000;if(st>actx.currentTime)songSrc.start(st);else songSrc.start(0,(frozen-LEAD)/1000)}}
@@ -1914,7 +1920,7 @@ function ysSetShow(){const t=ysTmp;$("ysvSpd").textContent=t.spd.toFixed(1);$("y
 function ysTabSel(i){for(const b of $("ysTabsL").children)b.classList.toggle("on",+b.dataset.t==i);for(const p of document.querySelectorAll("#ysSet [data-p]"))p.classList.toggle("hide",+p.dataset.p!=i);$("ysBody2").scrollTop=0}
 for(const b of $("ysTabsL").children)b.onclick=()=>{yse("tab");fxEl(b,"yfl");ysTabSel(+b.dataset.t)};
 const nz=(v,d)=>v==null?d:+v;
-$("ycGear").onclick=()=>{ysPress($("ycGear"),"open");ysTmp={spd:+S.yspeed,spn:+S.yspawn,off:+S.off,dark:nz(S.ydark,100),line:nz(S.ysline,100),cut:nz(S.ycut,0),lw:nz(S.ylw,100),nth:nz(S.ynth,10),fs:nz(S.yfs,0),sync:nz(S.ysync,1),kb:nz(S.ykb,1),pf:nz(S.ypf,1),apk:nz(S.yapk,1),ach:nz(S.yach,0),
+$("ycGear").onclick=()=>{ysPress($("ycGear"),"open");ysTmp={spd:+S.yspeed,spn:+S.yspawn,off:+S.off,dark:nz(S.ydark,100),line:nz(S.ysline,100),cut:nz(S.ycut,0),lw:nz(S.ylw,100),nth:nz(S.ynth,10),fs:nz(S.yfs,0),sync:nz(S.ysync,1),kb:nz(S.ykb,1),pf:nz(S.ypf,1),apk:nz(S.yapk,1),ach:nz(S.yach,0),fps:nz(S.yfps,60),q:nz(S.yq,1.5),
   sr:$("srand").checked?1:0,fx:nz(S.tapfx,1),tap:$("tap").checked?1:0,se:YSE.se,pv:YSE.pv};ysTabSel(1);ysSetShow();$("ysSet").classList.remove("hide")};
 for(const b of document.querySelectorAll("#ysSet .ysRow button[data-k]"))b.onclick=()=>{const k=b.dataset.k,r=YRNG[k],d=+b.dataset.d,t=ysTmp,nv=Math.round(Math.min(r[1],Math.max(r[0],t[k]+d))*10)/10;
   if(nv==t[k]){ysNope(b);return}t[k]=nv;yse("tick");fxEl(b,"ypop");ysSetShow()};
@@ -1922,9 +1928,9 @@ for(const g of document.querySelectorAll("#ysSet .ysRad[data-r]"))for(const b of
 for(const b of document.querySelectorAll("#ysSet .ysOff button"))b.onclick=()=>ysNope(b);
 $("ysCancel").onclick=()=>{ysPress($("ysCancel"),"back");$("ysSet").classList.add("hide")};
 $("ysSetOk").onclick=()=>{ysPress($("ysSetOk"),"ok");const t=ysTmp;$("yspeed").value=t.spd;$("yspawn").value=t.spn;$("off").value=t.off;$("srand").checked=!!t.sr;$("tapfx").value=t.fx;$("tap").checked=!!t.tap;
-  Object.assign(S,{ydark:t.dark,ysline:t.line,ycut:t.cut,ylw:t.lw,ynth:t.nth,yfs:t.fs,ysync:t.sync,ykb:t.kb,ypf:t.pf,yapk:t.apk,yach:t.ach,yacc:1});$("yacc").checked=true;
+  Object.assign(S,{ydark:t.dark,ysline:t.line,ycut:t.cut,ylw:t.lw,ynth:t.nth,yfs:t.fs,ysync:t.sync,ykb:t.kb,ypf:t.pf,yapk:t.apk,yach:t.ach,yfps:t.fps,yq:t.q,yacc:1});$("yacc").checked=true;
   for(const id of["yspeed","yspawn","off","tapfx"])$(id).dispatchEvent(new Event("input",{bubbles:true}));for(const id of["srand","tap","yacc"])$(id).dispatchEvent(new Event("change",{bubbles:true}));
-  YSE.se=t.se;YSE.pv=t.pv;ysSaveUI();if(!YSE.pv)pvStop(.3);apply();setTimeout(()=>$("ysSet").classList.add("hide"),120);drawConf()};
+  YSE.se=t.se;YSE.pv=t.pv;ysSaveUI();if(!YSE.pv)pvStop(.3);apply();try{fit()}catch(e){}setTimeout(()=>$("ysSet").classList.add("hide"),120);drawConf()};
 
 $("bpmHalf").onclick=()=>{$("sbpm").value=(+$("sbpm").value/2).toFixed(1)};$("bpmDouble").onclick=()=>{$("sbpm").value=(+$("sbpm").value*2).toFixed(1)};
 
